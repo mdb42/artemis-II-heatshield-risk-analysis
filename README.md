@@ -75,7 +75,7 @@ The safety argument is a chain: TLI accuracy → mid-course corrections → entr
 ## Running the Code
 
 ```bash
-pip install numpy matplotlib
+pip install numpy matplotlib scipy
 python models/pi_framework.py
 python models/entry_sensitivity.py
 python models/coupled_risk.py
