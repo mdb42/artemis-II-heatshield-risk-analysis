@@ -1,5 +1,45 @@
-% NASA Technical Reports for Artemis II Heat Shield Risk Analysis
+% ======================================================================
+% references.bib — Artemis II Heat Shield Risk Analysis
+% ======================================================================
+%
+% CONVENTIONS:
+%   Each entry is preceded by a comment block containing:
+%     - A brief abstract of the source
+%     - What claims in our paper this source supports
+%     - Verification status (VERIFIED / PENDING / UNAVAILABLE)
+%     - Any open questions about the source content
+%
+%   Verification status refers to whether the AUTHOR has directly
+%   accessed and confirmed the content. PENDING means the source is
+%   identified and the claims are expected to be supported, but the
+%   author has not yet confirmed the specific language or data.
+%
+%   Citation keys used in report.tex should match keys here exactly.
+%
+% ======================================================================
 
+
+% ======================================================================
+% SECTION 1: NASA TECHNICAL REPORTS (NTRS)
+% ======================================================================
+
+% Artemis I Entry Performance — the primary technical reference for what
+% actually happened during Artemis I reentry. Reports entry interface
+% conditions (velocity ~11 km/s, flight path angle gamma ≈ -5.664°),
+% the skip entry trajectory profile including the skip-up to ~99 km
+% altitude, and post-flight reconstruction of heating and aerodynamic
+% performance. This is the closest thing to ground truth for the
+% Artemis I entry and provides the baseline against which our models
+% are compared.
+%
+% SUPPORTS: EI velocity and FPA for Artemis I, skip-up altitude range,
+%   trajectory profile description, entry performance reconstruction.
+% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
+% VERIFY: Exact EI gamma value (-5.664° cited in project state).
+%   Skip-up altitude (60 km to 99 km cited in project state — confirm
+%   these are from this source vs. NASA root cause page). Whether the
+%   paper discusses heating rate or heat shield performance at all.
+%
 @inproceedings{artemis1_entry,
   author       = {Rea, Jeremy and McNamara, Luke},
   title        = {Orion Artemis {I} Entry Performance},
@@ -13,6 +53,23 @@
   url          = {https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf}
 }
 
+
+% Artemis II Trajectory Correction Optimization — describes the
+% trajectory design for Artemis II, specifically the optimization of
+% trajectory correction burn (TCB) placement to maintain entry corridor
+% margins. Key data: entry interface FPA dispersion requirement reported
+% as 0.12° at 3σ (Figure 4), mid-course correction delta-v allocation
+% of ~20 m/s. Note that the 0.12° is a DESIGN REQUIREMENT, not a flight
+% result — it represents what the GN&C system is designed to achieve,
+% which bounds the trajectory uncertainty in our sensitivity analysis.
+%
+% SUPPORTS: EI FPA dispersion requirement (σ_γ ≈ 0.04°), MCC delta-v
+%   budget, Artemis II trajectory design context.
+% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
+% VERIFY: 0.12° at 3σ from Figure 4. Whether this applies to the
+%   updated lofted direct entry or only the original skip entry design.
+%   The paper predates the trajectory change decision.
+%
 @inproceedings{artemis2_trajectory,
   author       = {Woffinden, David and Eckman, Randy and Robinson, Shane},
   title        = {Optimized Trajectory Correction Burn Placement for the {NASA} Artemis {II} Mission},
@@ -26,6 +83,20 @@
   url          = {https://ntrs.nasa.gov/api/citations/20230000223/downloads/Artemis2OptTrajDesignFinal.pdf}
 }
 
+
+% Orion Entry Corridor Analysis — early (2014) analysis defining the
+% flyable entry corridor for Orion at lunar return velocity. Establishes
+% the fundamental corridor width constraints (~0.3–0.4° in FPA) that
+% bound how much room exists for trajectory adjustments. Important
+% context for understanding how narrow the safe operating space is.
+%
+% SUPPORTS: Entry corridor width at lunar return velocity, relationship
+%   between EI conditions and TPS requirements.
+% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
+% VERIFY: Corridor width figure (0.3–0.4° cited in project state).
+%   Whether analysis covers skip entry, direct entry, or both. Whether
+%   corridor constraints change significantly for the lofted profile.
+%
 @inproceedings{orion_corridor,
   author       = {McNamara, Luke W. and Braun, Robert D.},
   title        = {Definition of the Design Trajectory and Entry Flight Corridor for the {NASA} Orion Exploration Mission 1 Entry Trajectory Using an Integrated Approach and Optimization},
@@ -39,6 +110,20 @@
   url          = {https://ntrs.nasa.gov/api/citations/20140004224/downloads/20140004224.pdf}
 }
 
+
+% Orion Entry Interface Target Line — defines the lofting boundary as
+% a function of entry geometry and ballistic coefficient. The published
+% range of γ ≈ -5.4° to -6.2° for the ballistic lofting boundary comes
+% from this paper (varying with β and lift assumptions). This is the
+% source for the red shaded band on our coupled risk surface figure.
+%
+% SUPPORTS: Ballistic lofting boundary range, entry corridor geometry,
+%   relationship between β, lift, and the loft/skip threshold.
+% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
+% VERIFY: Exact range -5.4° to -6.2° and what parameters produce the
+%   extremes. Whether "lofting boundary" in this paper corresponds to
+%   our definition (first altitude increase after initial descent).
+%
 @inproceedings{rea2016_corridor,
   author       = {Rea, Jeremy R.},
   title        = {Orion Exploration Mission Entry Interface Target Line},
@@ -52,6 +137,19 @@
   url          = {https://ntrs.nasa.gov/api/citations/20160001438/downloads/20160001438.pdf}
 }
 
+
+% SLS Artemis I Performance — ASCEND 2024 presentation on the Space
+% Launch System test program and Artemis I mission performance. Provides
+% context on launch vehicle performance and orbit insertion accuracy,
+% which feeds into the entry state uncertainty chain. Secondary source
+% for our analysis — used primarily for mission context rather than
+% heat shield specifics.
+%
+% SUPPORTS: SLS performance context, orbit insertion accuracy.
+% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
+% VERIFY: Whether this contains any data relevant to entry state
+%   uncertainty or is purely launch vehicle focused.
+%
 @misc{sls_artemis1,
   author       = {Honeycutt, John and Blevins, John and Cobb, Sharon and Allen, Phillip and Bryan, William},
   title        = {Comprehensive Test Program of {NASA}'s Space Launch System Rocket Leads to Successful Artemis Mission},
@@ -63,3 +161,239 @@
   note         = {NASA Technical Reports Server (NTRS) ID 20240009183},
   url          = {https://ntrs.nasa.gov/api/citations/20240009183/downloads/Final\%20-\%20ASCEND\%202024\%20Presentation.pdf}
 }
+
+
+% ======================================================================
+% SECTION 2: NASA OFFICIAL SOURCES
+% ======================================================================
+
+% NASA Root Cause Announcement — the primary public source for the
+% Artemis I heat shield failure mechanism. Describes the two-part root
+% cause: (1) intermediate heating rates during the skip-dwell phase
+% slowed char formation while pyrolysis gas generation continued,
+% creating a mismatch; (2) the skip-up pressure drop cracked the char
+% when external pressure fell while internal gas pressure persisted.
+% Critically, confirms that locally permeable regions survived intact
+% while impermeable regions failed. Also describes the 121-test arc jet
+% campaign at Ames and the role of heating rate in char formation timing.
+% This is the most important source for our paper's motivation.
+%
+% SUPPORTS: Root cause mechanism (two-part), permeable vs. impermeable
+%   survival finding, arc jet test campaign (121 tests), heating rate
+%   mismatch explanation, char formation timing.
+% STATUS: PENDING — URL identified, not yet verified by author.
+% VERIFY: Exact language on permeable region survival. Whether
+%   "transported liberation" is NASA's term. Whether 121-test count
+%   appears here or only in OIG report. Any mention of permeability
+%   values or Artemis II shield properties.
+%
+@misc{nasa_rootcause,
+  author       = {{National Aeronautics and Space Administration}},
+  title        = {{NASA} Identifies Cause of Artemis {I} Orion Heat Shield Char Loss},
+  howpublished = {NASA Website},
+  month        = {December},
+  year         = {2024},
+  url          = {https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/}
+}
+
+
+% NASA Artemis Campaign Update — press release accompanying the root
+% cause announcement. Contains the trajectory change announcement
+% (skip entry to lofted direct entry), schedule updates, and crew
+% statements. Reid Wiseman quote on crew confidence. Also includes
+% the statement that the Artemis III heat shield will incorporate
+% permeability improvements, which implies NASA recognizes permeability
+% as a design parameter going forward.
+%
+% SUPPORTS: Trajectory change announcement, "lofted direct entry"
+%   terminology, Artemis III permeability improvement statement,
+%   crew confidence quotes, schedule context.
+% STATUS: PENDING — URL identified, not yet verified by author.
+% VERIFY: Exact trajectory change language. Whether "lofted direct
+%   entry" appears here or is a later characterization. Reid Wiseman
+%   quote wording.
+%
+@misc{nasa_update,
+  author       = {{National Aeronautics and Space Administration}},
+  title        = {{NASA} Shares Orion Heat Shield Findings, Updates Artemis Moon Missions},
+  howpublished = {NASA News Release},
+  month        = {December},
+  year         = {2024},
+  url          = {https://www.nasa.gov/news-release/nasa-shares-orion-heat-shield-findings-updates-artemis-moon-missions/}
+}
+
+
+% ======================================================================
+% SECTION 3: JOURNALISM AND INDEPENDENT REPORTING
+% ======================================================================
+
+% CNN — Danny Olivas Interview — the critical source for the Artemis I
+% vs. Artemis II permeability comparison. Olivas, a former astronaut and
+% IRT member, states that approximately 6% of the Artemis I shield
+% surface was permeable and those areas survived, while the Artemis II
+% shield has essentially 0% permeable area. Also discusses the
+% manufacturing timeline (shield built before Artemis I flew), the
+% infeasibility of shield replacement ("Billy Bob's heat shield removal
+% shop"), and NASA's statement about altering "billet mold loading" for
+% future shields. This is the source that establishes the central
+% complication of our paper.
+%
+% SUPPORTS: 6% permeable (A-I) vs. 0% permeable (A-II), manufacturing
+%   timeline (pre-Artemis I), shield replacement infeasibility, future
+%   manufacturing changes.
+% STATUS: PENDING — URL identified, not yet verified by author.
+% VERIFY: Whether "6%" and "0%" are Olivas's exact words or CNN's
+%   paraphrase. Exact manufacturing timeline claim. Whether Olivas
+%   explicitly links densification to ultrasonic inspection (or if that
+%   detail comes from Paul Hill via Ars Technica).
+%
+@misc{cnn_olivas,
+  author       = {Wattles, Jackie},
+  title        = {Artemis {II} Orion Capsule Heat Shield},
+  howpublished = {CNN},
+  month        = {January},
+  year         = {2026},
+  url          = {https://edition.cnn.com/2026/01/23/science/artemis-2-orion-capsule-heat-shield}
+}
+
+
+% Ad Astra Space — comprehensive synthesis article on the Artemis II
+% heat shield root cause. References the Ars Technica Paul Hill
+% interview for the ultrasonic inspection / densification rationale.
+% Contains detail on block manufacturing (186 blocks, 1–3 inches thick),
+% comparison to Apollo honeycomb approach (360,000+ cells), and notes
+% that the IRT report was not publicly released. Functions as a
+% secondary source that connects the Hill interview to the broader
+% manufacturing story.
+%
+% SUPPORTS: Ultrasonic inspection rationale (via Hill/Ars Technica),
+%   manufacturing process details, Apollo comparison, IRT report
+%   nondisclosure.
+% STATUS: PENDING — URL identified, not yet verified by author.
+% VERIFY: Exact attribution chain to Ars Technica. Whether the
+%   densification-for-inspection claim originates here or is passed
+%   through from Hill. Manufacturing detail accuracy.
+%
+@misc{adastra_rootcause,
+  author       = {{Ad Astra Space}},
+  title        = {Artemis {II} Orion Heat Shield Root Cause Analysis},
+  howpublished = {Ad Astra Space},
+  year         = {2025},
+  note         = {Exact publication date to be confirmed},
+  url          = {https://www.adastraspace.com/p/artemis-ii-orion-heat-shield-root-cause}
+}
+
+
+% Scientific American — Artemis II Heat Shield Debate — reports on the
+% broader debate around Artemis II safety. Contains Ed Pope's risk
+% estimate (1-in-5 to 1-in-50 failure probability) and commentary on
+% legacy material reformulation risk. Attributes to NASA the statement
+% that the trajectory change means "more stress but for far less time."
+% Also includes a senior NASA official's September 2025 statement on
+% risk confidence and Jordan Bimm's historical context.
+%
+% SUPPORTS: "More stress but for far less time" characterization (NASA
+%   via SciAm), Ed Pope risk estimate, expert debate context.
+% STATUS: PENDING — URL identified, not yet verified by author.
+% VERIFY: Whether "more stress but for far less time" is a direct NASA
+%   quote or SciAm's paraphrase. Ed Pope's exact words and affiliation.
+%   Whether SciAm names the senior NASA official from September 2025.
+%
+@misc{sciam_artemis2,
+  author       = {{Scientific American}},
+  title        = {{NASA}'s Artemis {II} Moon Mission Engulfed by Debate over Its Controversial Heat Shield},
+  howpublished = {Scientific American},
+  month        = {February},
+  year         = {2026},
+  note         = {Exact author and publication date to be confirmed},
+  url          = {https://www.scientificamerican.com/article/nasas-artemis-ii-moon-mission-engulfed-by-debate-over-its-controversial-heat/}
+}
+
+
+% ======================================================================
+% SECTION 4: SOURCES IDENTIFIED BUT NOT YET ADDED AS BIB ENTRIES
+% ======================================================================
+%
+% The following sources are referenced in our project documentation but
+% do not yet have full .bib entries. They should be added as the paper
+% develops and claims requiring them are written.
+%
+% --- Ars Technica — Paul Hill (IRT leader) interview ---
+% Key: ars_hill (proposed)
+% Status: PENDING — original article not yet located. Referenced by
+%   Ad Astra Space. Contains discussion of permeability concern and the
+%   manufacturing rationale: densification of Avcoat blocks was done to
+%   enable ultrasonic bond-line inspection. This is the primary source
+%   for the ultrasonic inspection claim.
+% VERIFY: Locate the original article. Confirm author (likely Eric
+%   Berger). Extract exact Hill quotes on permeability and inspection.
+%
+% --- SpaceNews — Root cause nondisclosure timeline ---
+% Key: spacenews_foust (proposed)
+% URL: https://spacenews.com/nasa-finds-but-does-not-disclose-root-cause-of-orion-heat-shield-erosion/
+% Author: Jeff Foust, October 29, 2024
+% Documents the period when NASA had identified the root cause but had
+%   not yet disclosed it publicly. Lakiesha Hawkins and Lori Glaze
+%   statements. Useful for Background timeline, not Introduction.
+%
+% --- NASA OIG — Artemis II Readiness (IG-24-011, May 2024) ---
+% Key: oig_artemis2 (proposed)
+% Contains first public release of heat shield damage imagery.
+%   Recommendation to ensure root cause understood before Artemis II
+%   launch. Need to locate full report PDF.
+%
+% --- NASA OIG — Top Management and Performance Challenges (2026) ---
+% Key: oig_challenges_2026 (proposed)
+% 121-test count, "acceptable flight rationale" conclusion, ground-test
+%   fidelity caveat ("can't replicate exact flight environment").
+%
+% --- GAO Artemis Program Report ---
+% Key: gao_artemis (proposed)
+% Contains statement that "analysis indicated that the permeability of
+%   the material was lower than their models had indicated." Important
+%   corroboration of the permeability surprise.
+%
+% --- Vaughan, D. (1996) — The Challenger Launch Decision ---
+% Key: vaughan_challenger (proposed)
+% Foundational reference for normalization of deviance framework.
+%   Relevant to Discussion section on institutional risk dynamics.
+%
+% --- Columbia Accident Investigation Board Report (2003) ---
+% Key: caib_2003 (proposed)
+% Reference for chain-of-assumptions failure pattern. Relevant to
+%   Discussion section's structural comparison.
+%
+% --- Entry profile descriptions — unsourced quotes ---
+% Status: PENDING — original sources not yet located.
+% Three statements from named individuals need to be traced to specific
+% interviews, press conferences, or articles:
+%   (1) Rick Henfling (Artemis flight director): "We won't go as high
+%       on that skip, it'll just be a loft." — Source document unknown.
+%   (2) Reid Wiseman (Artemis II commander): described a "lofted
+%       profile" and stated "in-plane cracking due to permeability...
+%       very well documented." — Source document unknown.
+%   (3) NASA official language distinguishing "skip entry" from "direct
+%       entry" or "lofted direct entry" — need to identify where this
+%       terminology was first used in an official context.
+% These may come from the Dec 2024 press conference, later interviews,
+% or NASA technical briefings. Must be located before citing.
+%
+% --- Sutton and Graves (1971) — Stagnation-point heating correlation ---
+% Key: sutton_graves (proposed)
+% Original reference for the convective heating correlation used as
+%   the heating proxy in our trajectory model. Needed for Methodology
+%   to justify the q ∝ sqrt(ρ/R_n) × V³ formulation.
+%
+% ======================================================================
+% DATA KNOWN TO BE UNAVAILABLE IN PUBLIC SOURCES
+% ======================================================================
+%
+% The following information is relevant to our analysis but cannot be
+% sourced because it has not been publicly released:
+%
+%   - Quantitative Darcy permeability values for Artemis I or II Avcoat
+%   - Artemis II nominal entry flight path angle
+%   - Margin between nominal γ and the loft/skip boundary
+%   - Unredacted Independent Review Team report
+%   - Test matrix details for the 121-test arc jet campaign
+%   - CIT (Charring Imbalance Tool) model parameters or validation data
