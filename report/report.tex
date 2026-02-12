@@ -1,6 +1,6 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
-% The preceding line is only needed to identify funding in the first footnote. 
+% The preceding line is only needed to identify funding in the first footnote.
 % If that is unneeded, please comment it out.
 
 \usepackage{cite}
@@ -33,12 +33,21 @@ branson773@live.missouristate.edu}
 Artemis II, heat shield, entry corridor, risk analysis, thermal protection system, venting, atmospheric entry
 \end{IEEEkeywords}
 
-% INTRODUCTION DRAFT — v1
+% INTRODUCTION DRAFT — v2 (updated after nasa_rootcause verification)
 % Every factual claim is tagged with \cite{} using either:
 %   - Existing keys from references.bib (artemis1_entry, artemis2_trajectory, etc.)
-%   - NEW keys that must be added to references.bib (marked with % NEW REF comments)
+%   - New keys added to references.bib (nasa_rootcause, nasa_update, etc.)
 %
 % Claims that rest on author analysis (not source attribution) are noted in comments.
+% Verification status of each source is tracked in references.bib.
+
+% INTRODUCTION DRAFT — v2 (updated after nasa_rootcause verification)
+% Every factual claim is tagged with \cite{} using either:
+%   - Existing keys from references.bib (artemis1_entry, artemis2_trajectory, etc.)
+%   - New keys added to references.bib (nasa_rootcause, nasa_update, etc.)
+%
+% Claims that rest on author analysis (not source attribution) are noted in comments.
+% Verification status of each source is tracked in references.bib.
 
 \section{Introduction}
 
@@ -49,45 +58,51 @@ spacecraft from a lunar flyby, entering Earth's atmosphere at
 approximately 11~km/s \cite{artemis1_entry}. During reentry, the
 Avcoat ablative heat shield experienced unexpected damage: large
 sections of the charred ablator cracked and separated from the
-underlying structure, a phenomenon NASA termed ``char loss'' or
-``transported liberation'' \cite{nasa_rootcause}.
-% NEW REF: nasa_rootcause — NASA, "NASA Identifies Cause of Artemis I
-% Orion Heat Shield Char Loss," Dec 6, 2024.
-% https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/
-% VERIFY: "transported liberation" — is this NASA's term? Check root cause page.
+underlying structure, a phenomenon NASA termed ``char loss''
+\cite{nasa_rootcause}.
+% VERIFIED: NASA uses "char loss" and "charred material to break off."
+% The term "transported liberation" does NOT appear on the root cause
+% page. Do not use unless found in another primary source.
 The damage was not predicted by pre-flight thermal models or ground
 testing \cite{nasa_rootcause}, and represented the first observation
 of this failure mode at lunar return velocity with the block-style
 Avcoat material used on Orion.
-% VERIFY: "first observation" — confirm no prior Avcoat block flights.
-% Apollo used honeycomb Avcoat, not block. EFT-1 (2014) was LEO velocity, not lunar.
+% VERIFIED: NASA confirms ground tests at higher heating rates did not
+% produce this behavior. "first observation" claim: Apollo used
+% honeycomb Avcoat, not block. EFT-1 (2014) was LEO velocity, not
+% lunar. Confirm no other block-Avcoat lunar-velocity flights exist.
 
 % --- Para 2: Root cause determination ---
 
 NASA conducted a two-year investigation, publishing the root cause
 determination in December 2024 \cite{nasa_rootcause, nasa_update}.
-% NEW REF: nasa_update — NASA, "NASA Shares Orion Heat Shield Findings,
-% Updates Artemis Moon Missions," Dec 5, 2024 (press release).
-% https://www.nasa.gov/news-release/nasa-shares-orion-heat-shield-findings-updates-artemis-moon-missions/
 The failure was attributed to a two-part mechanism. First, the
-intermediate heating rates encountered during the skip-dwell phase of
-Artemis~I's reentry profile were lower than those used in pre-flight
-arc jet testing. At these lower rates, char formation proceeded more
-slowly while pyrolysis gas generation within the ablator continued,
-creating a mismatch between gas production and the development of
-permeable char through which gases could vent
-\cite{nasa_rootcause}. Second, during the skip-up maneuver---in which
-Orion climbed from approximately 60~km back to approximately
-99~km altitude \cite{artemis1_entry}---external atmospheric pressure
-dropped substantially while internal gas pressure persisted. The
-resulting pressure differential exceeded the structural capacity of
-the char layer, causing cracking and liberation of char material
+heating rates experienced during Artemis~I's skip entry were lower
+than those used in pre-flight arc jet testing. At these lower rates,
+char formation proceeded more slowly while pyrolysis gas generation
+within the ablator continued, creating a mismatch between gas
+production and the development of permeable char through which gases
+could vent \cite{nasa_rootcause}.
+% VERIFIED: NASA states ground tests used "much higher heating rates
+% than the spacecraft experienced in flight" and the lower flight
+% heating "slowed down the process of char formation, while still
+% creating gases in the char layer." Our "two-part mechanism" framing
+% is our structural summary of NASA's narrative, not their phrase.
+% NOTE: NASA describes the critical period as when "heating rates
+% decreased, and thermal energy accumulated" during "the period
+% between dips into the atmosphere" — not "skip-dwell phase."
+Second, during the skip-up maneuver---in which Orion climbed back
+to high altitude after an initial atmospheric pass
+\cite{artemis1_entry}---external atmospheric pressure dropped
+substantially while internal gas pressure persisted. The resulting
+pressure differential exceeded the structural capacity of the char
+layer, causing cracking and loss of charred material
 \cite{nasa_rootcause}.
-% VERIFY against artemis1_entry: confirm 60 km and 99 km altitudes for
-% the skip-up. These may be approximate — project state says "~60 km to ~99 km."
-% VERIFY: 145× pressure ratio (from project state) — calculate from
-% exponential atmosphere or find in source. May not belong in Introduction
-% but should appear in Background.
+% NOTE: Specific altitudes (60 km to 99 km) and the 145× pressure
+% ratio are from project state analysis, NOT from the root cause page.
+% The altitudes should be confirmed against artemis1_entry (Rea &
+% McNamara AAS 24-174) before citing specific numbers. Omitted from
+% Introduction; may appear in Background with proper attribution.
 
 % --- Para 3: The permeability finding ---
 
@@ -98,30 +113,40 @@ while impermeable regions cracked and lost char
 critical variable governing whether the char layer could
 accommodate internal gas pressure through passive venting.
 % AUTHOR INTERPRETATION: "established material permeability as the
-% critical variable" — this is our framing of NASA's finding.
-% NASA's language should be checked for how strongly they state this.
+% critical variable" — this is our framing, but NASA's own language
+% is nearly as strong. The root cause page states: "Knowing that
+% permeability of Avcoat is a key parameter to avoid or minimize char
+% loss, NASA has the right information to assure crew safety and
+% improve performance of future Artemis heat shields." Our framing
+% is well-supported.
 
 % --- Para 4: NASA's mitigation for Artemis II ---
 
-In response to these findings, NASA announced a change to the
-Artemis~II entry trajectory: the mission will use a lofted direct
-entry profile rather than the skip entry flown on Artemis~I
-\cite{nasa_update}. The lofted profile eliminates the extended
-skip-up to high altitude, thereby avoiding the large pressure
-reversal that triggered char cracking. NASA characterized the
-modified trajectory as subjecting the heat shield to greater thermal
-stress but for a shorter duration \cite{sciam_artemis2}.
-% NEW REF: sciam_artemis2 — Scientific American, "NASA's Artemis II
-% Moon Mission Engulfed by Debate over Its Controversial Heat [Shield],"
-% Feb 2026.
-% https://www.scientificamerican.com/article/nasas-artemis-ii-moon-mission-engulfed-by-debate-over-its-controversial-heat/
-% VERIFY: exact attribution — is "more stress but for far less time" a
-% direct NASA quote or Scientific American's paraphrase?
+In response to these findings, NASA announced changes to the
+Artemis~II entry trajectory, modifying the reentry profile to keep
+the crew safe with the existing heat shield
+\cite{nasa_rootcause, nasa_update}. The modified profile---described
+in subsequent reporting as a lofted direct entry rather than the skip
+entry flown on Artemis~I---eliminates the extended skip-up to high
+altitude, thereby avoiding the large pressure reversal that triggered
+char cracking. NASA characterized the modified trajectory as
+subjecting the heat shield to greater thermal stress but for a
+shorter duration \cite{sciam_artemis2}.
+% VERIFIED: nasa_rootcause says "operational changes to entry."
+% nasa_update says "changes to Orion's trajectory as it enters Earth's
+% atmosphere" and confirms shield stays as-is. NEITHER source uses the
+% phrase "lofted direct entry." That term may originate from the Dec 5
+% press conference, Rick Henfling, or later reporting. We attribute it
+% to "subsequent reporting" until we locate the primary source.
+% PENDING: sciam_artemis2 — "more stress but for far less time"
+% attribution chain not yet confirmed.
 No hardware modifications were made to the Artemis~II heat shield in
-response to the anomaly \cite{cnn_olivas}.
-% NEW REF: cnn_olivas — Wattles, J., CNN, "Artemis II Orion Capsule
-% Heat Shield," Jan 23, 2026.
-% https://edition.cnn.com/2026/01/23/science/artemis-2-orion-capsule-heat-shield
+response to the anomaly; NASA confirmed it would ``continue to
+prepare Orion with the heat shield already attached to the capsule''
+\cite{nasa_update}.
+% VERIFIED: Direct quote from nasa_update press release. Also
+% supported by nasa_rootcause: "using the current Artemis II heat
+% shield with operational changes to entry."
 
 % --- Para 5: The complication — permeability is worse on Artemis II ---
 
@@ -195,7 +220,6 @@ Section~IV presents the results of the sensitivity analysis.
 Section~V discusses the implications, limitations, and the structure
 of the safety argument. Section~VI concludes with a summary of
 findings.
-
 
 \section{Background and Related Work}
 

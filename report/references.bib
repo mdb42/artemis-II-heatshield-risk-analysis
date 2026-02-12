@@ -168,24 +168,66 @@
 % ======================================================================
 
 % NASA Root Cause Announcement — the primary public source for the
-% Artemis I heat shield failure mechanism. Describes the two-part root
-% cause: (1) intermediate heating rates during the skip-dwell phase
-% slowed char formation while pyrolysis gas generation continued,
-% creating a mismatch; (2) the skip-up pressure drop cracked the char
-% when external pressure fell while internal gas pressure persisted.
-% Critically, confirms that locally permeable regions survived intact
-% while impermeable regions failed. Also describes the 121-test arc jet
-% campaign at Ames and the role of heating rate in char formation timing.
-% This is the most important source for our paper's motivation.
+% Artemis I heat shield failure mechanism. Published Dec 5, 2024
+% (page last updated Dec 6, 2024). Author: Erika Peters.
 %
-% SUPPORTS: Root cause mechanism (two-part), permeable vs. impermeable
-%   survival finding, arc jet test campaign (121 tests), heating rate
-%   mismatch explanation, char formation timing.
-% STATUS: PENDING — URL identified, not yet verified by author.
-% VERIFY: Exact language on permeable region survival. Whether
-%   "transported liberation" is NASA's term. Whether 121-test count
-%   appears here or only in OIG report. Any mention of permeability
-%   values or Artemis II shield properties.
+% KEY CONTENT CONFIRMED BY DIRECT REVIEW (Feb 11, 2026):
+%
+%   Root cause: "gases generated inside the heat shield's ablative outer
+%   material called Avcoat were not able to vent and dissipate as
+%   expected. This allowed pressure to build up and cracking to occur,
+%   causing some charred material to break off in several locations."
+%
+%   Heating rate mismatch: Ground tests used "much higher heating rates
+%   than the spacecraft experienced in flight." The high rates "allowed
+%   the permeable char to form and ablate as expected, releasing the gas
+%   pressure." The lower flight heating "slowed down the process of char
+%   formation, while still creating gases in the char layer."
+%
+%   Permeability finding: "local areas of permeable Avcoat, which had
+%   been identified prior to the flight, did not experience cracking or
+%   char loss. Since these areas were permeable at the start of the
+%   entry, the gases produced by ablation were able to adequately vent,
+%   eliminating the pressure build up, cracking, and char loss."
+%
+%   Testing scope: "eight separate post-flight thermal test campaigns"
+%   with "121 individual tests" across Ames arc jet, Wright-Patterson
+%   laser facility, Langley and CUBRC wind tunnels, plus permeability
+%   testing at Kratos, U. of Kentucky, and Ames.
+%
+%   IRT: Led by Paul Hill, three-month review, "agreed with NASA's
+%   findings on the technical cause."
+%
+%   Future shields: "being produced to achieve uniformity and consistent
+%   permeability" — confirms NASA treats permeability as key parameter.
+%
+%   NASA consensus: "teams unanimously agreed the agency can develop
+%   acceptable flight rationale that will keep crew safe using the
+%   current Artemis II heat shield with operational changes to entry."
+%
+%   Entry technique: described as "skip guidance entry technique" with
+%   link to separate explainer page. The period between atmospheric
+%   dips is described as when "heating rates decreased, and thermal
+%   energy accumulated inside the heat shield's Avcoat material."
+%
+% WHAT THIS SOURCE DOES NOT CONTAIN:
+%   - The term "transported liberation" — NASA says "char loss" and
+%     "charred material to break off." Drop this term from our paper
+%     unless found in another source.
+%   - Skip-up altitude specifics (60 km, 99 km) — must come from
+%     artemis1_entry (Rea & McNamara AAS 24-174).
+%   - The 145× pressure ratio — not quantified here.
+%   - Artemis II permeability comparison — page discusses future shields
+%     being made MORE permeable but does not compare A-I to A-II. The
+%     6%/0% comparison is from cnn_olivas.
+%   - "More stress but for far less time" — not here; from sciam_artemis2.
+%   - The phrase "skip-dwell phase" — not NASA's term on this page.
+%   - Specific permeability values for any shield.
+%
+% SUPPORTS: Root cause mechanism, permeable vs. impermeable survival,
+%   heating rate mismatch, 121-test campaign scope, IRT review, future
+%   shield improvements, NASA's flight rationale consensus.
+% STATUS: VERIFIED — page content reviewed Feb 11, 2026.
 %
 @misc{nasa_rootcause,
   author       = {{National Aeronautics and Space Administration}},
@@ -197,21 +239,54 @@
 }
 
 
-% NASA Artemis Campaign Update — press release accompanying the root
-% cause announcement. Contains the trajectory change announcement
-% (skip entry to lofted direct entry), schedule updates, and crew
-% statements. Reid Wiseman quote on crew confidence. Also includes
-% the statement that the Artemis III heat shield will incorporate
-% permeability improvements, which implies NASA recognizes permeability
-% as a design parameter going forward.
+% NASA Artemis Campaign Update — press release (RELEASE24-145)
+% accompanying the root cause announcement. Published Dec 5, 2024.
+% Author: Abbey A. Donaldson. Page last updated Jan 30, 2025.
 %
-% SUPPORTS: Trajectory change announcement, "lofted direct entry"
-%   terminology, Artemis III permeability improvement statement,
-%   crew confidence quotes, schedule context.
-% STATUS: PENDING — URL identified, not yet verified by author.
-% VERIFY: Exact trajectory change language. Whether "lofted direct
-%   entry" appears here or is a later characterization. Reid Wiseman
-%   quote wording.
+% KEY CONTENT CONFIRMED BY DIRECT REVIEW (Feb 11, 2026):
+%
+%   Trajectory change: "the Artemis II heat shield can keep the crew
+%   safe during the planned mission with changes to Orion's trajectory
+%   as it enters Earth's atmosphere." NOTE: does NOT use the phrase
+%   "lofted direct entry" — only says "changes to Orion's trajectory."
+%
+%   No hardware change: "engineers will continue to prepare Orion with
+%   the heat shield already attached to the capsule." This is the
+%   clearest official statement that no shield replacement occurred.
+%
+%   Artemis III permeability improvements: "implementing enhancements
+%   to how heat shields for crewed returns from lunar landing missions
+%   are manufactured to achieve uniformity and consistent permeability."
+%
+%   Skip entry still required for landing missions: "The skip entry is
+%   needed for return from speeds expected for lunar landing missions."
+%   Important context: Artemis II avoids skip entry, but Artemis III+
+%   cannot.
+%
+%   Wiseman quote: "Victor, Christina, Jeremy, and I have been following
+%   every aspect of this decision and we are thankful for the openness
+%   of NASA to weigh all options..." — general crew confidence, NOT the
+%   "in-plane cracking due to permeability" quote from project state.
+%   That quote must come from a different source.
+%
+%   Schedule: targeting April 2026 for Artemis II (Dec 2024 target).
+%
+%   Koerner quote: "safety and data-driven analysis remained at the
+%   forefront."
+%
+% WHAT THIS SOURCE DOES NOT CONTAIN:
+%   - "Lofted direct entry" — term not used. Only "changes to Orion's
+%     trajectory." The specific terminology may originate from the press
+%     conference, later reporting, or Rick Henfling's statements.
+%   - No technical detail on what the trajectory change IS — defers to
+%     the root cause page for technical content.
+%   - No Wiseman quote about permeability being "well documented."
+%   - No failure mechanism description beyond summary.
+%
+% SUPPORTS: No hardware change to shield, Artemis III permeability
+%   improvements, skip entry still needed for landing missions, crew
+%   confidence, schedule context, general trajectory change confirmation.
+% STATUS: VERIFIED — page content reviewed Feb 11, 2026.
 %
 @misc{nasa_update,
   author       = {{National Aeronautics and Space Administration}},
@@ -371,10 +446,17 @@
 %       on that skip, it'll just be a loft." — Source document unknown.
 %   (2) Reid Wiseman (Artemis II commander): described a "lofted
 %       profile" and stated "in-plane cracking due to permeability...
-%       very well documented." — Source document unknown.
+%       very well documented." — Source document unknown. NOTE: the
+%       Wiseman quote in nasa_update is about general crew confidence,
+%       NOT the permeability quote. Must be from a different source.
 %   (3) NASA official language distinguishing "skip entry" from "direct
 %       entry" or "lofted direct entry" — need to identify where this
 %       terminology was first used in an official context.
+% IMPORTANT: Neither nasa_rootcause nor nasa_update uses the phrase
+% "lofted direct entry." nasa_rootcause says "operational changes to
+% entry." nasa_update says "changes to Orion's trajectory." The term
+% may originate from the Dec 5, 2024 press conference (video/transcript),
+% from Henfling or Wiseman in interviews, or from later reporting.
 % These may come from the Dec 2024 press conference, later interviews,
 % or NASA technical briefings. Must be located before citing.
 %
