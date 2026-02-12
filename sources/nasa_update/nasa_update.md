@@ -1,3 +1,5 @@
+This document is a direct copy/paste capture of a web page into Markdown (with minimal cleanup for readability) and may include copy artifacts, missing styling/structure, or stale content—please verify against the live page when precision matters.
+
 5 min read
 
 NASA Shares Orion Heat Shield Findings, Updates Artemis Moon Missions
