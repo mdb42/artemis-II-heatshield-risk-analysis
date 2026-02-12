@@ -1,6 +1,6 @@
 % ======================================================================
 % references.bib — Artemis II Heat Shield Risk Analysis
-% Version 3 — Feb 11, 2026
+% Version 4 — Feb 12, 2026
 % ======================================================================
 %
 % Change history:
@@ -13,14 +13,28 @@
 %   v3 — nasa_update verified and annotation expanded. "Lofted direct
 %         entry" provenance tracked: term absent from both NASA sources.
 %         OIG entry clarified re: distinct contribution vs. nasa_rootcause.
-%         Skip entry explainer page URL noted in nasa_rootcause block.
+%   v4 — TERMINOLOGY PROVENANCE RESOLVED. "Lofted direct entry" confirmed
+%         as AI-constructed term: synthesized during Claude's assessment
+%         of a ChatGPT reasoning trace (Feb 10, 2026) by combining
+%         Henfling's "loft" with the standard term "direct entry." The
+%         compound phrase appears in zero sources of any kind. Entry
+%         profile descriptions block updated with full provenance chain.
+%         Added nasa_skip_explainer entry (verified Feb 12, 2026).
+%         Added aero_america_artemis2 (verified Feb 12, 2026) — primary
+%         source for "lofted entry" terminology (Henfling quotes, AIAA).
+%         Added nsf_astronaut_interviews (pending) — Wiseman "lofted
+%         profile" and permeability quotes (NASASpaceflight, Aug 2025).
+%         Wiseman quote provenance RESOLVED: NASASpaceflight Aug 2, 2025.
 %
-% VERIFIED (2 of 10 entries):
-%   nasa_rootcause — confirmed Feb 11, 2026
-%   nasa_update    — confirmed Feb 11, 2026
-% PENDING (8 entries):
+% VERIFIED (4 of 13 entries):
+%   nasa_rootcause         — confirmed Feb 11, 2026
+%   nasa_update            — confirmed Feb 11, 2026
+%   nasa_skip_explainer    — confirmed Feb 12, 2026 (background only)
+%   aero_america_artemis2  — confirmed Feb 12, 2026 (Henfling quotes)
+% PENDING (9 entries):
 %   artemis1_entry, artemis2_trajectory, orion_corridor,
 %   rea2016_corridor, sls_artemis1, cnn_olivas, adastra_rootcause,
+%   sciam_artemis2, nsf_astronaut_interviews
 %   sciam_artemis2
 %
 % CONVENTIONS:
@@ -227,13 +241,10 @@
 %   current Artemis II heat shield with operational changes to entry."
 %
 %   Entry technique: described as "skip guidance entry technique" with
-%   link to separate explainer page. The period between atmospheric
-%   dips is described as when "heating rates decreased, and thermal
-%   energy accumulated inside the heat shield's Avcoat material."
-%   NOTE: The linked explainer page (URL not yet captured — search for
-%   NASA "skip guidance entry technique" or check the root cause page
-%   for the hyperlink destination) may contain the terminology and
-%   trajectory descriptions we need for "lofted direct entry" provenance.
+%   link to separate explainer page (now captured as nasa_skip_explainer).
+%   The period between atmospheric dips is described as when "heating
+%   rates decreased, and thermal energy accumulated inside the heat
+%   shield's Avcoat material."
 %
 % WHAT THIS SOURCE DOES NOT CONTAIN:
 %   - The term "transported liberation" — NASA says "char loss" and
@@ -301,8 +312,8 @@
 %
 % WHAT THIS SOURCE DOES NOT CONTAIN:
 %   - "Lofted direct entry" — term not used. Only "changes to Orion's
-%     trajectory." The specific terminology may originate from the press
-%     conference, later reporting, or Rick Henfling's statements.
+%     trajectory." RESOLVED (v4): this compound phrase was AI-constructed;
+%     see entry profile descriptions block in Section 4 for full chain.
 %   - No technical detail on what the trajectory change IS — defers to
 %     the root cause page for technical content.
 %   - No Wiseman quote about permeability being "well documented."
@@ -320,6 +331,48 @@
   month        = {December},
   year         = {2024},
   url          = {https://www.nasa.gov/news-release/nasa-shares-orion-heat-shield-findings-updates-artemis-moon-missions/}
+}
+
+
+% NASA Skip Entry Explainer — pre-Artemis I page (published July 2023,
+% i.e., before the mission flew) explaining the skip entry technique.
+% Linked from the nasa_rootcause page as background.
+%
+% KEY CONTENT CONFIRMED BY DIRECT REVIEW (Feb 12, 2026):
+%
+%   Establishes "direct entry" as NASA's standard term for Apollo-style
+%   non-skip atmospheric entry: "During Apollo, the spacecraft entered
+%   the Earth's atmosphere directly and could then travel up to 1,725
+%   miles..." Contrasts this with skip entry, which extends range to
+%   5,524 miles by "skipping back up out of the atmosphere."
+%
+%   Chris Madsen (Orion GN&C subsystem manager) quotes on skip entry
+%   mechanics and range extension.
+%
+%   Notes that Apollo "had skip capability in their design but didn't
+%   use it because engineers couldn't build enough confidence."
+%
+% RELEVANCE TO OUR PAPER:
+%   - Establishes "direct entry" as standard NASA terminology (not our
+%     invention). This term is appropriate in our paper when contrasting
+%     with skip entry.
+%   - Does NOT discuss the Artemis II trajectory change (predates the
+%     anomaly by over a year).
+%   - Does NOT use "lofted direct entry" or any variant.
+%   - Useful Background section material for explaining what skip entry
+%     is and why Artemis I used it.
+%
+% SUPPORTS: "Direct entry" terminology provenance, skip entry rationale,
+%   Apollo comparison.
+% STATUS: VERIFIED — page content reviewed Feb 12, 2026.
+%
+@misc{nasa_skip_explainer,
+  author       = {{National Aeronautics and Space Administration}},
+  title        = {Orion Spacecraft to Test New Entry Technique on Artemis {I} Mission},
+  howpublished = {NASA Website},
+  month        = {July},
+  year         = {2023},
+  url          = {https://www.nasa.gov/missions/orion-spacecraft-to-test-new-entry-technique-on-artemis-i-mission/}
 }
 
 
@@ -341,11 +394,21 @@
 % SUPPORTS: 6% permeable (A-I) vs. 0% permeable (A-II), manufacturing
 %   timeline (pre-Artemis I), shield replacement infeasibility, future
 %   manufacturing changes.
+%   ALSO CONTAINS (discovered via web search, Feb 12, 2026):
+%   - Rick Henfling quotes attributed to "a September news conference":
+%     "We won't go as high on that skip, it'll just be a loft" and the
+%     adjusted return path creates "a steeper descent angle to reduce
+%     exposure time at peak heating, thus minimizing further char loss."
+%   - Steve Scotti (NASA Langley): composite structure as backup defense.
+%   - Olivas: "Will the heat shield crack? Yes, it's going to crack."
+%   This article is substantially richer than originally understood —
+%   it appears to be the primary source for multiple project state claims.
 % STATUS: PENDING — URL identified, not yet verified by author.
 % VERIFY: Whether "6%" and "0%" are Olivas's exact words or CNN's
 %   paraphrase. Exact manufacturing timeline claim. Whether Olivas
 %   explicitly links densification to ultrasonic inspection (or if that
-%   detail comes from Paul Hill via Ars Technica).
+%   detail comes from Paul Hill via Ars Technica). Exact Henfling quote
+%   context and the "September news conference" date.
 %
 @misc{cnn_olivas,
   author       = {Wattles, Jackie},
@@ -410,6 +473,88 @@
 }
 
 
+% Aerospace America (AIAA) — September 23, 2025 mission update. PRIMARY
+% source for the correct NASA terminology for the Artemis II trajectory
+% change. Contains Rick Henfling quotes establishing "lofted entry" as
+% the official description: "Rather than a 'skip entry,' NASA is calling
+% it a 'lofted entry'" and Henfling: "We shortened our entry range,
+% which changes the temperature profile. That's what gives us confidence."
+%
+% This is the highest-quality source for the terminology because:
+%   (a) Aerospace America is published by AIAA (professional society)
+%   (b) Henfling is the lead Artemis II entry flight director
+%   (c) He explicitly distinguishes "lofted entry" from "skip reentry"
+%   (d) The mechanism (shortened range → changed temperature profile)
+%       is stated on the record.
+%
+% Also corroborated by:
+%   - Spaceflight Now tweet: Henfling "describes the entry as a 'lofted
+%     reentry,' not a 'skip reentry.'"
+%   - CNN (cnn_olivas): Henfling "it'll just be a loft"
+%
+% SUPPORTS: "Lofted entry"/"lofted reentry" terminology, entry range
+%   shortening, temperature profile change as basis for confidence.
+% STATUS: VERIFIED — confirmed Feb 12, 2026 via web search. Article
+%   content matches search snippet. Henfling quotes confirmed.
+% NOTE: Article also confirms Henfling's title (lead Artemis II entry
+%   flight director) and places the quotes at the Sept 23, 2025 briefing
+%   at Johnson Space Center.
+%
+@misc{aero_america_artemis2,
+  author       = {Paul Brinkmann},
+  title        = {{NASA} Aims for Artemis {II} Launch as Early as February},
+  howpublished = {Aerospace America (AIAA)},
+  month        = {September},
+  year         = {2025},
+  note         = {Published September 23, 2025. Contains Rick Henfling
+                  quotes on ``lofted entry'' terminology and entry range
+                  shortening.},
+  url          = {https://aerospaceamerica.aiaa.org/nasa-aims-for-artemis-ii-launch-as-early-as-february/}
+}
+
+
+% NASASpaceflight — Astronaut interviews, August 2, 2025. Source for
+% Reid Wiseman's description of the modified trajectory and his
+% characterization of the heat shield issue.
+%
+% Key quotes:
+%   - Wiseman: "The concern was in-plane cracking that was discovered due
+%     to permeability on the previous seat shield... It's very well
+%     documented online."
+%   - "For Artemis II, Orion will not use a 'skip' reentry method...
+%     Instead, Wiseman explained that Orion will aim for a lofted
+%     profile, although the exact trajectory is still being finalized."
+%   - Wiseman: "I think all of that points in the direction of goodness,
+%     and I think if you, as a human being, were about to board this
+%     rocket and had sat in the meetings that we've sat in, listened to
+%     the experts, and gone through the data, you would have the same
+%     cover that we do."
+%
+% SUPPORTS: "Lofted profile" terminology (from mission commander),
+%   permeability identified as concern, trajectory still being finalized
+%   as of August 2025, crew confidence framing.
+% STATUS: PENDING — identified Feb 12, 2026 via web search. Article
+%   content confirmed in search snippet. Full article not yet accessed.
+% VERIFY: Exact date of media event (article says "recently spoke with
+%   the media at the Kennedy Space Center days before the Crew-11
+%   launch"). Confirm Wiseman's exact words vs. NASASpaceflight's
+%   paraphrase (the "lofted profile" attribution appears to be
+%   NASASpaceflight's paraphrase, not a direct Wiseman quote).
+% NOTE: "seat shield" appears to be NASASpaceflight's term, possibly a
+%   transcription of "heat shield" — verify.
+%
+@misc{nsf_astronaut_interviews,
+  author       = {{NASASpaceflight}},
+  title        = {Artemis {II} Astronauts Discuss Mission Status Ahead of In-Capsule Training},
+  howpublished = {NASASpaceflight.com},
+  month        = {August},
+  year         = {2025},
+  note         = {Published August 2, 2025. Contains Wiseman quotes on
+                  lofted profile and permeability concern.},
+  url          = {https://www.nasaspaceflight.com/2025/08/artemis-ii-astronaut-interviews/}
+}
+
+
 % ======================================================================
 % SECTION 4: SOURCES IDENTIFIED BUT NOT YET ADDED AS BIB ENTRIES
 % ======================================================================
@@ -466,29 +611,71 @@
 % Reference for chain-of-assumptions failure pattern. Relevant to
 %   Discussion section's structural comparison.
 %
-% --- Entry profile descriptions — unsourced quotes ---
-% Status: PENDING — original sources not yet located.
-% Three statements from named individuals need to be traced to specific
-% interviews, press conferences, or articles:
-%   (1) Rick Henfling (Artemis flight director): "We won't go as high
-%       on that skip, it'll just be a loft." — Source document unknown.
-%   (2) Reid Wiseman (Artemis II commander): described a "lofted
-%       profile" and stated "in-plane cracking due to permeability...
-%       very well documented." — Source document unknown. NOTE: the
-%       Wiseman quote in nasa_update is about general crew confidence,
-%       NOT the permeability quote. Must be from a different source.
-%   (3) NASA official language distinguishing "skip entry" from "direct
-%       entry" or "lofted direct entry" — need to identify where this
-%       terminology was first used in an official context.
-% IMPORTANT: Neither nasa_rootcause nor nasa_update uses the phrase
-% "lofted direct entry." nasa_rootcause says "operational changes to
-% entry." nasa_update says "changes to Orion's trajectory." The term
-% may originate from the Dec 5, 2024 press conference (video/transcript),
-% from Henfling or Wiseman in interviews, or from later reporting.
-% The nasa_rootcause page also links to a "skip guidance entry technique"
-% explainer page whose URL has not yet been captured — that page may
-% contain relevant trajectory terminology.
-% All three quotes above must be located in primary sources before citing.
+% --- Entry profile descriptions — quote sourcing ---
+% Status: PARTIALLY RESOLVED (v4).
+%
+% (1) Rick Henfling (Artemis flight director): "We won't go as high
+%     on that skip, it'll just be a loft."
+%     SOURCE FOUND (v4): CNN article (cnn_olivas, Jan 23, 2026). The
+%     article attributes this to "a September news conference" and also
+%     quotes Henfling: the adjusted return path is designed to create
+%     "a steeper descent angle to reduce exposure time at peak heating,
+%     thus minimizing further char loss." Both quotes appear in the CNN
+%     web search snippet. Full article verification still PENDING.
+%     ADDITIONAL SOURCE (v4): Aerospace America (aero_america_artemis2,
+%     Sept 23, 2025). Contains Henfling: "We shortened our entry range,
+%     which changes the temperature profile. That's what gives us
+%     confidence." Also establishes "lofted entry" as NASA's official
+%     term for the trajectory change. VERIFIED Feb 12, 2026.
+%
+% (2) Reid Wiseman (Artemis II commander): described a "lofted
+%     profile" and stated "The concern was in-plane cracking that was
+%     discovered due to permeability on the previous seat shield...
+%     It's very well documented online."
+%     SOURCE FOUND (v4): NASASpaceflight article (nsf_astronaut_interviews,
+%     Aug 2, 2025). The article reports Wiseman's quotes from a media
+%     event at KSC ahead of Crew-11 launch. "Lofted profile" appears to
+%     be NASASpaceflight's paraphrase ("Orion will aim for a lofted
+%     profile") rather than a direct Wiseman quote. The permeability
+%     quote IS directly attributed to Wiseman. NOTE: "seat shield" in
+%     the article may be a transcription error for "heat shield."
+%     Full article verification still PENDING.
+%     The Wiseman quote in nasa_update is about general crew confidence,
+%     NOT the permeability quote — these are from different sources.
+%
+% (3) "Lofted direct entry" — PROVENANCE RESOLVED (v4):
+%     This compound phrase was NOT used by any NASA official, any
+%     journalist, or any technical source. It was constructed during
+%     AI-assisted analysis as follows:
+%       - ChatGPT reasoning trace (Feb 10, 2026): used "direct entry"
+%         (standard trajectory category from nasa_skip_explainer and
+%         trajectory literature) and "loft/lofting" (trajectory
+%         phenomenon) as SEPARATE concepts in simulation code and
+%         analysis text. The compound phrase does not appear.
+%       - Claude assessment of ChatGPT trace (Feb 10, 2026): fused
+%         these into "The 'lofted direct entry' that Artemis II will
+%         fly..." — written with definite article and quotes as though
+%         it were an established designation. THIS IS THE ORIGIN.
+%       - Propagated into project state document as established
+%         terminology, then into introduction draft v1-v3.
+%       - Corrected in introduction draft v4 (Feb 12, 2026).
+%     "Direct entry" alone IS standard NASA terminology (see
+%     nasa_skip_explainer) and is acceptable in the paper.
+%
+%     What sources ACTUALLY call the Artemis II trajectory change:
+%       - nasa_rootcause: "operational changes to entry"
+%       - nasa_update: "changes to Orion's trajectory"
+%       - Henfling/CNN: "it'll just be a loft" / "steeper descent angle"
+%       - Henfling/Aerospace America: "lofted entry" (official NASA term)
+%       - Wiseman/NASASpaceflight: "lofted profile"
+%       - CBC Radio: "enter the atmosphere directly, with no skip"
+%       - Wikipedia: "increasing the descent angle"
+%       - Aerospace America: "modified reentry trajectory"
+%
+% NOTE: Henfling quotes (item 1) sourced to CNN (cnn_olivas) and
+% Aerospace America (aero_america_artemis2). Wiseman quotes (item 2)
+% sourced to NASASpaceflight (nsf_astronaut_interviews). Both still
+% need full article verification before citing in the paper.
 %
 % --- Sutton and Graves (1971) — Stagnation-point heating correlation ---
 % Key: sutton_graves (proposed)

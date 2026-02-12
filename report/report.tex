@@ -33,7 +33,7 @@ branson773@live.missouristate.edu}
 Artemis II, heat shield, entry corridor, risk analysis, thermal protection system, venting, atmospheric entry
 \end{IEEEkeywords}
 
-% INTRODUCTION DRAFT — v3 (Feb 11, 2026)
+% INTRODUCTION DRAFT — v4 (Feb 12, 2026)
 %
 % Change history:
 %   v1 — Initial seven-paragraph draft with citation keys and verification
@@ -43,10 +43,21 @@ Artemis II, heat shield, entry corridor, risk analysis, thermal protection syste
 %         aligned language with NASA's published terminology.
 %   v3 — Updated after nasa_update verification. Corrected Para 4:
 %         "lofted direct entry" attributed to "subsequent reporting"
-%         rather than NASA sources (neither nasa_rootcause nor nasa_update
-%         uses the term). No-hardware-change claim now cites nasa_update
-%         with direct quote. Tightened verification comments throughout.
-%         Noted Artemis III skip-entry requirement for Background section.
+%         rather than NASA sources. No-hardware-change claim now cites
+%         nasa_update with direct quote. Tightened verification comments.
+%   v4 — TERMINOLOGY CORRECTION. Removed "lofted direct entry" entirely.
+%         Provenance tracing confirmed this compound phrase was constructed
+%         during AI-assisted analysis (Claude assessment of ChatGPT trace,
+%         Feb 10, 2026) by fusing Henfling's "loft" with the standard
+%         trajectory category "direct entry." The phrase appears in zero
+%         NASA documents, zero journalism, and zero technical literature.
+%         The correct NASA term is "lofted entry" or "lofted reentry."
+%         Para 4 rewritten with Henfling quote and source-supported
+%         terminology. Added aero_america_artemis2 (Aerospace America/AIAA)
+%         as primary source for "lofted entry" terminology. Fixed
+%         "direct-entry corridor" → "entry corridor" in para 6.
+%         Also found: Wiseman "lofted profile" quote from NASASpaceflight
+%         (Aug 2, 2025) — added as nsf_astronaut_interviews.
 %
 % Every factual claim is tagged with \cite{} using either:
 %   - Existing keys from references.bib (artemis1_entry, artemis2_trajectory, etc.)
@@ -58,10 +69,13 @@ Artemis II, heat shield, entry corridor, risk analysis, thermal protection syste
 % VERIFIED SOURCES (as of this version):
 %   nasa_rootcause — confirmed Feb 11, 2026
 %   nasa_update    — confirmed Feb 11, 2026
+%   nasa_skip_explainer — confirmed Feb 12, 2026 (background only)
+%   aero_america_artemis2 — confirmed Feb 12, 2026 (Henfling "lofted entry" quotes)
 %
 % PENDING SOURCES (cited but not yet verified):
 %   artemis1_entry, artemis2_trajectory, orion_corridor, rea2016_corridor
 %   cnn_olivas, adastra_rootcause, sciam_artemis2
+%   nsf_astronaut_interviews (NASASpaceflight, Aug 2, 2025 — Wiseman quotes)
 
 \section{Introduction}
 
@@ -146,21 +160,60 @@ accommodate internal gas pressure through passive venting.
 In response to these findings, NASA announced changes to the
 Artemis~II entry trajectory, modifying the reentry profile to keep
 the crew safe with the existing heat shield
-\cite{nasa_rootcause, nasa_update}. The modified profile---described
-in subsequent reporting as a lofted direct entry rather than the skip
-entry flown on Artemis~I---eliminates the extended skip-up to high
-altitude, thereby avoiding the large pressure reversal that triggered
-char cracking. NASA characterized the modified trajectory as
-subjecting the heat shield to greater thermal stress but for a
-shorter duration \cite{sciam_artemis2}.
-% VERIFIED: nasa_rootcause says "operational changes to entry."
-% nasa_update says "changes to Orion's trajectory as it enters Earth's
-% atmosphere" and confirms shield stays as-is. NEITHER source uses the
-% phrase "lofted direct entry." That term may originate from the Dec 5
-% press conference, Rick Henfling, or later reporting. We attribute it
-% to "subsequent reporting" until we locate the primary source.
+\cite{nasa_rootcause, nasa_update}. Rather than repeating the full
+skip entry flown on Artemis~I---in which Orion exited the sensible
+atmosphere and climbed to high altitude---the modified profile uses
+what NASA describes as a ``lofted entry'' that reduces the altitude
+excursion and shortens the entry range \cite{aero_america_artemis2}.
+Artemis~II entry flight director Rick Henfling distinguished the new
+approach from a skip reentry: ``We won't go as high on that skip,
+it'll just be a loft'' \cite{cnn_olivas}. NASA characterized the
+modified trajectory as creating a steeper descent angle that reduces
+exposure time at peak heating, minimizing char loss
+\cite{cnn_olivas}, while subjecting the heat shield to greater
+thermal stress for a shorter duration \cite{sciam_artemis2}.
+% TERMINOLOGY NOTE (v4):
+% The correct NASA terminology is "lofted entry" or "lofted reentry,"
+% NOT "direct entry" or "lofted direct entry."
+%
+% Source chain for terminology:
+%   - Henfling (CNN, Jan 23, 2026): "it'll just be a loft"
+%   - Henfling (Spaceflight Now tweet): "describes the entry as a
+%     'lofted reentry,' not a 'skip reentry'"
+%   - Aerospace America (AIAA, Sept 23, 2025): "Rather than a 'skip
+%     entry,' NASA is calling it a 'lofted entry'" — also quotes
+%     Henfling: "We shortened our entry range, which changes the
+%     temperature profile. That's what gives us confidence."
+%   - Wiseman (NASASpaceflight, Aug 2, 2025): "Orion will aim for a
+%     lofted profile"
+%   - NASASpaceflight (Dec 5, 2024): "shorter skips will be used"
+%
+% The phrase "lofted direct entry" appeared in our project state
+% document but does NOT exist in any published source (zero web
+% results). It was constructed during AI-assisted analysis by
+% combining Henfling's "loft" with the standard trajectory category
+% "direct entry." This is INCORRECT because:
+%   1. A lofted entry still has an upward altitude excursion — it is
+%      NOT a direct (monotonic descent) entry like Apollo.
+%   2. NASA explicitly distinguishes "lofted" from "skip" — the
+%      vehicle doesn't exit the sensible atmosphere, but it does loft.
+%   3. The physical distinction matters: during a loft, external
+%      pressure drops but not to near-vacuum as in a full skip.
+%
+% For our physics model, this means:
+%   - The constant-gamma model (monotonic descent) approximates a
+%     DIRECT entry, not the actual Artemis II lofted entry.
+%   - The spherical-Earth model with partial lift CAN produce lofts
+%     and is closer to the actual trajectory.
+%   - The actual pressure history during a loft sits between our
+%     direct-entry and skip-entry models.
+%
 % PENDING: sciam_artemis2 — "more stress but for far less time"
 % attribution chain not yet confirmed.
+% VERIFIED (search): cnn_olivas — Henfling "steeper descent angle"
+% and "just a loft" quotes confirmed in CNN search results.
+% VERIFIED (search): aero_america_artemis2 — Henfling quotes and
+% "lofted entry" terminology confirmed.
 No hardware modifications were made to the Artemis~II heat shield in
 response to the anomaly; NASA confirmed it would ``continue to
 prepare Orion with the heat shield already attached to the capsule''
@@ -220,7 +273,7 @@ entirely from publicly available data. We develop a dimensionless
 venting stress parameter that captures the balance between pyrolysis
 gas generation and passive venting through the char layer, and we
 evaluate its sensitivity to entry flight path angle and material
-permeability across the plausible direct-entry corridor. Our
+permeability across the plausible entry corridor. Our
 analysis does not attempt to predict whether the Artemis~II heat
 shield will survive reentry. Rather, it seeks to answer a more
 limited question: given what is publicly known, which parameters
