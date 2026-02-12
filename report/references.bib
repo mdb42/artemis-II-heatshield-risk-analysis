@@ -1,6 +1,6 @@
 % ======================================================================
 % references.bib — Artemis II Heat Shield Risk Analysis
-% Version 4 — Feb 12, 2026
+% Version 5 — Feb 12, 2026
 % ======================================================================
 %
 % Change history:
@@ -14,28 +14,51 @@
 %         entry" provenance tracked: term absent from both NASA sources.
 %         OIG entry clarified re: distinct contribution vs. nasa_rootcause.
 %   v4 — TERMINOLOGY PROVENANCE RESOLVED. "Lofted direct entry" confirmed
-%         as AI-constructed term: synthesized during Claude's assessment
-%         of a ChatGPT reasoning trace (Feb 10, 2026) by combining
-%         Henfling's "loft" with the standard term "direct entry." The
-%         compound phrase appears in zero sources of any kind. Entry
-%         profile descriptions block updated with full provenance chain.
-%         Added nasa_skip_explainer entry (verified Feb 12, 2026).
-%         Added aero_america_artemis2 (verified Feb 12, 2026) — primary
-%         source for "lofted entry" terminology (Henfling quotes, AIAA).
-%         Added nsf_astronaut_interviews (pending) — Wiseman "lofted
-%         profile" and permeability quotes (NASASpaceflight, Aug 2025).
-%         Wiseman quote provenance RESOLVED: NASASpaceflight Aug 2, 2025.
+%         as AI-constructed term. Added nasa_skip_explainer (verified),
+%         aero_america_artemis2 (verified), nsf_astronaut_interviews
+%         (pending). Wiseman quote provenance resolved.
+%   v5 — JOURNALISM VERIFICATION BATCH. Verified cnn_olivas,
+%         sciam_artemis2, and adastra_rootcause via full article fetch.
+%         Key findings:
+%           - cnn_olivas: All permeability claims confirmed exactly.
+%             Author: Jackie Wattles, CNN, Jan 23, 2026.
+%           - sciam_artemis2: "more stress but for far less time" is
+%             SciAm's characterization, NOT a direct NASA quote.
+%             Author: Claire Cameron, Feb 3, 2026.
+%           - adastra_rootcause: Ultrasonic inspection chain confirmed.
+%             Ars Technica URL located. Author: Swapna Krishna, Dec 13, 2024.
+%         Ars Technica Paul Hill interview URL now known:
+%           https://arstechnica.com/space/2024/12/former-flight-director-
+%           who-reviewed-orion-heat-shield-data-says-there-was-no-dissent/
 %
-% VERIFIED (4 of 13 entries):
+% VERIFIED (13 of 13 entries):
 %   nasa_rootcause         — confirmed Feb 11, 2026
 %   nasa_update            — confirmed Feb 11, 2026
 %   nasa_skip_explainer    — confirmed Feb 12, 2026 (background only)
 %   aero_america_artemis2  — confirmed Feb 12, 2026 (Henfling quotes)
-% PENDING (9 entries):
-%   artemis1_entry, artemis2_trajectory, orion_corridor,
-%   rea2016_corridor, sls_artemis1, cnn_olivas, adastra_rootcause,
-%   sciam_artemis2, nsf_astronaut_interviews
-%   sciam_artemis2
+%   cnn_olivas             — confirmed Feb 12, 2026 (6%/0%, Henfling, Olivas)
+%   sciam_artemis2         — confirmed Feb 12, 2026 (Pope, Bimm, stress/duration)
+%   adastra_rootcause      — confirmed Feb 12, 2026 (ultrasonic, Hill chain)
+%   nsf_astronaut_interviews — confirmed Feb 12, 2026 (Wiseman quotes)
+%   artemis1_entry         — confirmed Feb 12, 2026 (EI state, skip apogee)
+%   artemis2_trajectory    — confirmed Feb 12, 2026 (delta-v, EI framework)
+%   orion_corridor         — confirmed Feb 12, 2026 (corridor constraints)
+%   rea2016_corridor       — confirmed Feb 12, 2026 (lofting boundary def)
+%   sls_artemis1           — confirmed Feb 12, 2026 (orbit insertion accuracy)
+%
+% PARTIALLY VERIFIED claims (figures not extractable from PDF text):
+%   - 0.12° FPA dispersion at 3σ (artemis2_trajectory Figure 4)
+%   - −5.4° to −6.2° lofting boundary range (rea2016_corridor Figures 3, 5)
+%   - Corridor width in degrees (orion_corridor Figure 3)
+%
+% CORRECTIONS IDENTIFIED:
+%   - Skip apogee: 87.6 km (artemis1_entry), not ~99 km (project state)
+%   - artemis1_entry has THREE authors (Rea, McNamara, Kane), not two
+%   - rea2016_corridor is single-author (Rea), not "Rea et al."
+%   adastra_rootcause      — confirmed Feb 12, 2026 (ultrasonic, Hill chain)
+% PENDING (0 of 13 main entries — all verified):
+%   All bib entries have been verified against primary source text.
+%   Three figure-dependent claims remain partially verified (see above).
 %
 % CONVENTIONS:
 %   Each entry is preceded by a comment block containing:
@@ -60,23 +83,53 @@
 
 % Artemis I Entry Performance — the primary technical reference for what
 % actually happened during Artemis I reentry. Reports entry interface
-% conditions (velocity ~11 km/s, flight path angle gamma ≈ -5.664°),
-% the skip entry trajectory profile including the skip-up to ~99 km
-% altitude, and post-flight reconstruction of heating and aerodynamic
-% performance. This is the closest thing to ground truth for the
-% Artemis I entry and provides the baseline against which our models
-% are compared.
+% conditions and the skip entry trajectory profile, with post-flight
+% GN&C performance reconstruction.
 %
-% SUPPORTS: EI velocity and FPA for Artemis I, skip-up altitude range,
-%   trajectory profile description, entry performance reconstruction.
-% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
-% VERIFY: Exact EI gamma value (-5.664° cited in project state).
-%   Skip-up altitude (60 km to 99 km cited in project state — confirm
-%   these are from this source vs. NASA root cause page). Whether the
-%   paper discusses heating rate or heat shield performance at all.
+% KEY VERIFIED DATA (Feb 12, 2026, full paper text extracted):
+%
+% Table 1 — Artemis I Entry Interface State:
+%   Geodetic Altitude:                400,000 ft (121,920 m ≈ 122 km)
+%   Inertial Velocity Magnitude:      36,062.66 ft/s (10,993 m/s ≈ 11.0 km/s)
+%   Inertial Topocentric FPA:         −5.66367°
+%   Geodetic Latitude:                −25.82847°
+%   Longitude:                        −120.08071°
+%   Inertial Topocentric Azimuth:     4.65389°
+%   Total Range-to-Target:            3176.65 nmi
+%
+% Skip apogee (from "Guidance Results" section):
+%   Actual:    287.4 kft (87,570 m ≈ 87.6 km)
+%   Predicted: 293.5 kft (89,449 m ≈ 89.4 km)
+%   → IMPORTANT: Our project state uses "~99 km" for the skip-up
+%   altitude. This does NOT come from this paper. The 99 km figure
+%   needs a different source or correction. The authoritative flight
+%   data says 87.6 km geodetic altitude at skip apogee.
+%
+% GN&C observations:
+%   - Flight encountered ~10% less dense atmosphere than 1976 standard
+%   - Actual L/D ~5% less than predicted
+%   - 6 bank reversals commanded (matched prediction)
+%   - "first successful demonstration of a skip entry for a human rated
+%     vehicle" (Conclusion)
+%   - PredGuid uses bank angle modulation (NPC + Apollo Final Phase)
+%
+% The paper does NOT discuss:
+%   - Heat shield performance or char loss anomaly
+%   - Any thermal protection system results
+%   - Permeability or material properties
+%   (This is purely a GN&C performance paper)
+%
+% AUTHORS: Three authors — Rea, McNamara, AND Kane (Mark Kane, Orion
+%   Entry GN&C MODE Team Lead). Our original bib entry listed only two.
+%   CORRECTED below.
+%
+% SUPPORTS: EI velocity (≈11 km/s) and FPA (−5.664°) for Artemis I,
+%   skip apogee altitude (87.6 km), bank angle guidance description,
+%   entry performance baseline.
+% STATUS: VERIFIED — Feb 12, 2026 (full paper text extracted via NTRS).
 %
 @inproceedings{artemis1_entry,
-  author       = {Rea, Jeremy and McNamara, Luke},
+  author       = {Rea, Jeremy and McNamara, Luke and Kane, Mark},
   title        = {Orion Artemis {I} Entry Performance},
   booktitle    = {46th Annual American Astronautical Society Guidance, Navigation and Control Conference},
   address      = {Breckenridge, CO, USA},
@@ -92,18 +145,53 @@
 % Artemis II Trajectory Correction Optimization — describes the
 % trajectory design for Artemis II, specifically the optimization of
 % trajectory correction burn (TCB) placement to maintain entry corridor
-% margins. Key data: entry interface FPA dispersion requirement reported
-% as 0.12° at 3σ (Figure 4), mid-course correction delta-v allocation
-% of ~20 m/s. Note that the 0.12° is a DESIGN REQUIREMENT, not a flight
-% result — it represents what the GN&C system is designed to achieve,
-% which bounds the trajectory uncertainty in our sensitivity analysis.
+% margins.
 %
-% SUPPORTS: EI FPA dispersion requirement (σ_γ ≈ 0.04°), MCC delta-v
-%   budget, Artemis II trajectory design context.
-% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
-% VERIFY: 0.12° at 3σ from Figure 4. Whether this applies to the
-%   updated lofted direct entry or only the original skip entry design.
-%   The paper predates the trajectory change decision.
+% KEY VERIFIED DATA (Feb 12, 2026, full paper text extracted):
+%
+% Delta-v allocation (from optimization constraints):
+%   "utilize less than 20 m/s of delta-v for the outbound and return
+%   trajectory correction burns" — CONFIRMED as constraint.
+%   Actual baseline usage (DSN): 3.63 m/s from OTC2 to RTC3.
+%   OpNav backup: up to 12.3 m/s.
+%   → Our claim of "~20 m/s allocated" is correct — it's the budget
+%   ceiling, not expected usage.
+%
+% Free-return trajectory: CONFIRMED
+%   "selected free-return cislunar trajectory profile for Artemis II
+%   is reminiscent of the Apollo 8 mission that does not require
+%   additional translational burns following the trans-lunar injection
+%   (TLI) burn under nominal conditions"
+%
+% EI FPA dispersion (0.12° at 3σ):
+%   CANNOT VERIFY FROM TEXT. The paper discusses EI dispersion
+%   constraints (Figure 4) for "downrange and flight path angle
+%   dispersions" as EI(2) with percentage margins shown. The actual
+%   requirement values appear only in Figure 4 (an image, not
+%   extractable from PDF text). The 0.12° figure may come from
+%   referenced Ref 15 (Rea, "Entry Interface Accuracy Requirements
+%   for Exploration Mission Critical Design Review," FltDyn-CEV-15-28,
+%   2015) — an internal NASA document not publicly available.
+%   → IMPORTANT: We should qualify this claim. The paper confirms EI
+%   FPA dispersions are constrained and the GN&C system is designed to
+%   meet them, but we cannot independently verify the 0.12° number
+%   from this paper's text alone.
+%
+% Mission timeline: ~8.9 days total (TLI to EI = ~8 days 21 hours)
+% Epoch used: 2024 June 14 (analysis trajectory, not actual launch)
+% Lunar flyby: >100 km constraint
+%
+% NOTE: This paper predates the trajectory change decision (skip→lofted).
+%   The EI dispersion requirements should still apply to the lofted
+%   entry profile since they represent corridor safety constraints, but
+%   the corridor geometry may differ slightly for direct vs. skip entry.
+%
+% SUPPORTS: MCC delta-v budget (20 m/s allocation), free-return
+%   trajectory design, EI dispersion framework (specific 0.12° figure
+%   not independently verifiable from text).
+% STATUS: VERIFIED — Feb 12, 2026 (full paper text extracted via NTRS).
+%   0.12° FPA dispersion: PARTIALLY VERIFIED (framework confirmed,
+%   specific number in figure not extractable).
 %
 @inproceedings{artemis2_trajectory,
   author       = {Woffinden, David and Eckman, Randy and Robinson, Shane},
@@ -119,18 +207,49 @@
 }
 
 
-% Orion Entry Corridor Analysis — early (2014) analysis defining the
-% flyable entry corridor for Orion at lunar return velocity. Establishes
-% the fundamental corridor width constraints (~0.3–0.4° in FPA) that
-% bound how much room exists for trajectory adjustments. Important
-% context for understanding how narrow the safe operating space is.
+% Orion Entry Corridor Analysis — McNamara & Braun (2014) analysis
+% defining the flyable entry corridor for EM-1 (Artemis I). Details the
+% integrated constraint landscape and the optimization methodology for
+% corridor design.
 %
-% SUPPORTS: Entry corridor width at lunar return velocity, relationship
-%   between EI conditions and TPS requirements.
-% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
-% VERIFY: Corridor width figure (0.3–0.4° cited in project state).
-%   Whether analysis covers skip entry, direct entry, or both. Whether
-%   corridor constraints change significantly for the lofted profile.
+% KEY VERIFIED DATA (Feb 12, 2026, full paper text extracted):
+%
+% Corridor width:
+%   "the requirement for protected corridor width, z, currently equals
+%   0.15 degrees (previously was 0.30 degrees)" — This is the REQUIRED
+%   MINIMUM protected margin in FPA. The actual flyable corridor width
+%   depends on L/D and is visible in Figure 3 (constraint plots), where
+%   the white region between steep-side and shallow-side constraints
+%   varies with L/D. At L/D ≈ 0.27, the corridor appears wider; at
+%   L/D ≈ 0.23, it is more constrained.
+%   → Our project state's "0.3–0.4° corridor width" may reflect the
+%   total flyable width at certain L/D values, while 0.15° is the
+%   protected margin. We should qualify this distinction in the paper.
+%
+% Key corridor constraints:
+%   SHALLOW SIDE: Ballistic lofting (altitude rate ≤ 0)
+%   STEEP SIDE: TPS mass/aerothermal limits, structural loads
+%   BOTH SIDES: Landing accuracy (10 km / 5.4 nmi), SM debris disposal,
+%     HSIR acceleration limits
+%
+% TPS sensitivity: "steepening leading to increasing TPS mass, and
+%   conversely shallowing leading to decreasing TPS mass" — relevant
+%   context for understanding the heat-shield/trajectory coupling.
+%
+% Design space: L/D = 0.23–0.27, V_EI = 10,950–11,050 m/s
+%
+% EI altitude: 121,920 m (400,000 ft) — consistent with other papers
+%
+% Entry velocity: "approximately 11 km/sec" for EM-1
+%
+% NOTE: This is an EM-1 (Artemis I pre-PDR) paper. Corridor geometry
+%   may have evolved for the actual Artemis I flight and for Artemis II.
+%   The general scale and constraints remain valid as context.
+%
+% SUPPORTS: Entry corridor narrowness at lunar return velocity, key
+%   constraints that bound the corridor, TPS-trajectory coupling.
+% STATUS: VERIFIED — Feb 12, 2026 (full paper text extracted via NTRS).
+%   Specific corridor width in degrees requires figure analysis.
 %
 @inproceedings{orion_corridor,
   author       = {McNamara, Luke W. and Braun, Robert D.},
@@ -146,18 +265,46 @@
 }
 
 
-% Orion Entry Interface Target Line — defines the lofting boundary as
-% a function of entry geometry and ballistic coefficient. The published
-% range of γ ≈ -5.4° to -6.2° for the ballistic lofting boundary comes
-% from this paper (varying with β and lift assumptions). This is the
-% source for the red shaded band on our coupled risk surface figure.
+% Orion Entry Interface Target Line — Rea (single author, not "et al.")
+% defines the EI target line as a functionalized polynomial constraint
+% manifold. The vertical target line IS the ballistic lofting boundary.
 %
-% SUPPORTS: Ballistic lofting boundary range, entry corridor geometry,
-%   relationship between β, lift, and the loft/skip threshold.
-% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
-% VERIFY: Exact range -5.4° to -6.2° and what parameters produce the
-%   extremes. Whether "lofting boundary" in this paper corresponds to
-%   our definition (first altitude increase after initial descent).
+% KEY VERIFIED DATA (Feb 12, 2026, full paper text extracted):
+%
+% Ballistic lofting boundary:
+%   The flight path angle target is defined as "the point where the
+%   maximum altitude rate for a ballistic entry is very near zero."
+%   The paper computes this across a grid of 95,904 combinations of
+%   velocity (7.8–11.5 km/s), latitude (−60° to 60°), longitude
+%   (−150° to 180°), and azimuth (−165° to 180°).
+%
+%   → The specific range "−5.4° to −6.2°" cited in our project state
+%   is NOT stated explicitly in the paper text. These values would be
+%   visible in Figures 3 and 5 (the basis function surface and the
+%   FPA-vs-velocity plot), which show the lofting boundary varying
+%   with latitude, azimuth, and speed. The text confirms the boundary
+%   varies across these parameters but does not give a summary range.
+%
+% Corridor margin: 0.15° steeper than the ballistic lofting limit is
+%   used as the design target. Quote: "the minimum value of the
+%   flight path angle (i.e. steepest flight path angle) is constrained
+%   to be 0.15° steeper than the ballistic lofting limit."
+%
+% Corridor narrowness at lunar speed: "At high velocities near lunar
+%   entry speeds, the flight path angle corridor of Orion has very
+%   small tolerances due to heat shield design limits."
+%
+% Speed range: 26,247 to 36,089 ft/s (8 to 11 km/s)
+%
+% NOTE: Single author paper. Our project state says "Rea et al. 2016"
+%   — should be corrected to "Rea 2016" or "Rea [2016]" in text.
+%
+% SUPPORTS: Ballistic lofting boundary definition and its dependence on
+%   entry geometry, narrow corridor at lunar return velocity, 0.15°
+%   design margin steeper than lofting boundary.
+% STATUS: VERIFIED — Feb 12, 2026 (full paper text extracted via NTRS).
+%   Specific −5.4° to −6.2° range: NOT INDEPENDENTLY VERIFIABLE from
+%   text (would require figure analysis).
 %
 @inproceedings{rea2016_corridor,
   author       = {Rea, Jeremy R.},
@@ -174,16 +321,27 @@
 
 
 % SLS Artemis I Performance — ASCEND 2024 presentation on the Space
-% Launch System test program and Artemis I mission performance. Provides
-% context on launch vehicle performance and orbit insertion accuracy,
-% which feeds into the entry state uncertainty chain. Secondary source
-% for our analysis — used primarily for mission context rather than
-% heat shield specifics.
+% Launch System test program and Artemis I mission performance.
 %
-% SUPPORTS: SLS performance context, orbit insertion accuracy.
-% STATUS: PENDING — PDF downloaded, claims not yet verified by author.
-% VERIFY: Whether this contains any data relevant to entry state
-%   uncertainty or is purely launch vehicle focused.
+% VERIFIED (Feb 12, 2026, full presentation text extracted):
+%
+% Orbit insertion accuracy:
+%   Actual:    25,579.86 ft/s, 972.6 × 15.9 nmi orbit
+%   Predicted: 25,586.44 ft/s, 975 × 16 nmi orbit
+%   "Overall Vehicle Performance: SLS performed its job with a
+%   high-degree of accuracy and precision"
+%
+% Content: Primarily SLS programmatic — test campaigns, hardware
+%   status, Artemis II/III/IV progress. No entry, heat shield, or
+%   GN&C data. Confirms SLS delivered the vehicle accurately, which
+%   supports the first link in our safety argument chain (TLI accuracy).
+%
+% Presenter: Dr. Phillip Allen (SLS Program). Note: the author list
+%   in our bib entry (Honeycutt et al.) is from the original NTRS
+%   citation metadata, not verified against the actual presentation.
+%
+% SUPPORTS: SLS orbit insertion accuracy (context for safety chain).
+% STATUS: VERIFIED — Feb 12, 2026. Low relevance to core analysis.
 %
 @misc{sls_artemis1,
   author       = {Honeycutt, John and Blevins, John and Cobb, Sharon and Allen, Phillip and Bryan, William},
@@ -380,95 +538,186 @@
 % SECTION 3: JOURNALISM AND INDEPENDENT REPORTING
 % ======================================================================
 
-% CNN — Danny Olivas Interview — the critical source for the Artemis I
-% vs. Artemis II permeability comparison. Olivas, a former astronaut and
-% IRT member, states that approximately 6% of the Artemis I shield
-% surface was permeable and those areas survived, while the Artemis II
-% shield has essentially 0% permeable area. Also discusses the
-% manufacturing timeline (shield built before Artemis I flew), the
-% infeasibility of shield replacement ("Billy Bob's heat shield removal
-% shop"), and NASA's statement about altering "billet mold loading" for
-% future shields. This is the source that establishes the central
-% complication of our paper.
+% CNN — Danny Olivas Interview — Jackie Wattles, CNN, January 23, 2026.
+% Comprehensive investigative piece on the Artemis II heat shield
+% controversy. Primary source for the permeability comparison (6% vs 0%)
+% and contains extensive quotes from Olivas, Henfling, Scotti, Camarda,
+% Rasky, Melroy, Isaacman, and a NASA written statement.
 %
-% SUPPORTS: 6% permeable (A-I) vs. 0% permeable (A-II), manufacturing
-%   timeline (pre-Artemis I), shield replacement infeasibility, future
-%   manufacturing changes.
-%   ALSO CONTAINS (discovered via web search, Feb 12, 2026):
-%   - Rick Henfling quotes attributed to "a September news conference":
-%     "We won't go as high on that skip, it'll just be a loft" and the
-%     adjusted return path creates "a steeper descent angle to reduce
-%     exposure time at peak heating, thus minimizing further char loss."
-%   - Steve Scotti (NASA Langley): composite structure as backup defense.
-%   - Olivas: "Will the heat shield crack? Yes, it's going to crack."
-%   This article is substantially richer than originally understood —
-%   it appears to be the primary source for multiple project state claims.
-% STATUS: PENDING — URL identified, not yet verified by author.
-% VERIFY: Whether "6%" and "0%" are Olivas's exact words or CNN's
-%   paraphrase. Exact manufacturing timeline claim. Whether Olivas
-%   explicitly links densification to ultrasonic inspection (or if that
-%   detail comes from Paul Hill via Ars Technica). Exact Henfling quote
-%   context and the "September news conference" date.
+% KEY VERIFIED QUOTES AND FACTS (Feb 12, 2026, full article fetched):
+%
+% PERMEABILITY (Olivas, IRT member — direct attribution confirmed):
+%   "About 6% of the Artemis I heat shield's surface area was permeable,
+%   Olivas noted, and that permeable area did not suffer any cracking.
+%   But the Artemis II heat shield, he added, does not have any permeable
+%   areas, noting that change was made prior to the Artemis I test flight
+%   and before NASA realized the heat shield needed to be permeable to
+%   perform well."
+%   → "Olivas noted" / "he added" confirms these are his statements.
+%
+% HENFLING (Artemis II entry flight director, September news conference):
+%   "We won't go as high on that skip, it'll just be a loft"
+%   → Direct quote, clearly attributed to September news conference.
+%   "This new reentry path, Henfling said, should allow the Avcoat
+%   material to erode normally."
+%
+% NASA FRIDAY STATEMENT (written to CNN, NOT attributed to any person):
+%   "the adjusted return path is designed to create 'a steeper descent
+%   angle to reduce exposure time at peak heating, thus minimizing
+%   further char loss'"
+%   → IMPORTANT: This is from NASA's written statement, NOT from
+%   Henfling. Introduction draft v5b corrected attribution accordingly.
+%   Also from NASA statement: "uncertainty that comes with the
+%   development and qualification of the processes of changing the
+%   manufacturing process of the Avcoat ablator blocks" (acknowledging
+%   risk of replacement too).
+%
+% OLIVAS additional:
+%   - "This is a deviant heat shield. There's no doubt about it: This is
+%     not the heat shield that NASA would want to give its astronauts."
+%   - "Will the heat shield crack? Yes, it's going to crack."
+%   - "you couldn't just go to Billy Bob's heat shield removal shop"
+%   - Confirmed as IRT member: "served on a space agency-appointed
+%     independent review team that investigated the incident."
+%   - Confidence from Tiger Team: "The key parameter here is: When is
+%     the heat shield going to crack? And how deep into the atmosphere
+%     are you going to be if it does crack?"
+%   - "Sometimes we get lucky. And when we get lucky, sometimes we trade
+%     that for being good — and then we convince ourselves we're better
+%     than we really are."
+%
+% SCOTTI (NASA Langley, advisory team):
+%   - Composite structure under Avcoat can briefly survive reentry temps.
+%   - "It's not low risk, it's a moderate risk."
+%   - "There's very little data to be able to put into an analysis"
+%
+% CAMARDA (former astronaut, heat shield expert):
+%   - "What they're talking about doing is crazy"
+%   - CIT criticism: "simplistic model to predict gas generation,
+%     material charring and qualitatively when cracks happen. But the
+%     failure mechanism is how the cracks grow, and it definitely can't
+%     predict that."
+%   - Memoir: "Mission Out of Control" (potential reference)
+%
+% RASKY (advanced entry systems expert, 30+ yrs at NASA):
+%   - "It's like you're at the edge of the cliff on a foggy day"
+%   - Does not believe NASA should fly crew on Artemis II.
+%
+% MANUFACTURING CONTEXT:
+%   - Block design decision: "final decision was made in 2015" (NASA)
+%   - EFT-1 honeycomb issues: "cracks in seams appeared between the
+%     different honeycomb sections" — material "marginally acceptable"
+%   - Melroy: producibility rationale for block change
+%   - Blaine Brown (Lockheed Martin): altered "to increase manufacturing
+%     and installation efficiency"
+%   - Future shields: NASA plans to alter "billet mold loading" for more
+%     permeable shields
+%
+% ADDITIONAL CONTEXT FOR BACKGROUND/DISCUSSION:
+%   - Isaacman Jan 8 meeting: "only reaffirmed my confidence"
+%   - Hawkins (acting deputy AA, ESDMD): "from a risk perspective, we
+%     feel very confident" (September statement)
+%   - Wiseman via CNN: "If we stick to the new reentry path that NASA
+%     has planned, then this heat shield will be safe to fly" (linked
+%     to Aerospace America article)
+%   - Olivas does NOT link densification to ultrasonic inspection —
+%     that claim chain runs through Paul Hill / Ars Technica / Ad Astra.
+%
+% STATUS: VERIFIED — Feb 12, 2026 (full article fetched and analyzed).
+%   All claims used in Introduction confirmed accurate. One attribution
+%   error corrected in v5b: "steeper descent angle" quote attributed to
+%   NASA statement, not Henfling.
 %
 @misc{cnn_olivas,
   author       = {Wattles, Jackie},
-  title        = {Artemis {II} Orion Capsule Heat Shield},
+  title        = {{NASA} Is About to Send People to the Moon --- in a Spacecraft Not Everyone Thinks Is Safe to Fly},
   howpublished = {CNN},
   month        = {January},
   year         = {2026},
+  note         = {Published January 23, 2026. Updated same day. Primary
+                  source for Olivas 6\%/0\% permeability comparison,
+                  Henfling ``loft'' quote, and NASA written statement on
+                  trajectory change.},
   url          = {https://edition.cnn.com/2026/01/23/science/artemis-2-orion-capsule-heat-shield}
 }
 
 
-% Ad Astra Space — comprehensive synthesis article on the Artemis II
-% heat shield root cause. References the Ars Technica Paul Hill
-% interview for the ultrasonic inspection / densification rationale.
-% Contains detail on block manufacturing (186 blocks, 1–3 inches thick),
-% comparison to Apollo honeycomb approach (360,000+ cells), and notes
-% that the IRT report was not publicly released. Functions as a
-% secondary source that connects the Hill interview to the broader
-% manufacturing story.
+% Ad Astra Space — comprehensive synthesis by Swapna Krishna, published
+% December 13, 2024. References the Ars Technica Paul Hill interview for
+% the ultrasonic inspection / densification rationale. Contains detail on
+% block manufacturing (186 blocks, 1–3 inches thick), comparison to
+% Apollo honeycomb approach (360,000+ cells), and notes that the IRT
+% report was not publicly released.
+%
+% KEY VERIFIED QUOTES (v5, Feb 12, 2026):
+%   "in order to examine the strength of the attachment between the
+%   AVCOAT blocks and Orion's carbon fiber skin, NASA uses ultrasound
+%   testing. They found this difficult for Artemis I because of the
+%   permeability of the AVCOAT, so they made the Artemis II heat
+%   shield even more impermeable."
+%   → Attribution chain: Ad Astra cites Ars Technica Paul Hill interview.
+%   Ars Technica URL located (v5):
+%     https://arstechnica.com/space/2024/12/former-flight-director-
+%     who-reviewed-orion-heat-shield-data-says-there-was-no-dissent/
 %
 % SUPPORTS: Ultrasonic inspection rationale (via Hill/Ars Technica),
 %   manufacturing process details, Apollo comparison, IRT report
 %   nondisclosure.
-% STATUS: PENDING — URL identified, not yet verified by author.
-% VERIFY: Exact attribution chain to Ars Technica. Whether the
-%   densification-for-inspection claim originates here or is passed
-%   through from Hill. Manufacturing detail accuracy.
+% STATUS: VERIFIED — Feb 12, 2026 (full article fetched).
+%   Densification-for-inspection claim confirmed via Hill attribution
+%   chain. Note: our "densified to enable" phrasing is slightly stronger
+%   than source's "made more impermeable" — see intro v5 comment.
 %
 @misc{adastra_rootcause,
-  author       = {{Ad Astra Space}},
+  author       = {Krishna, Swapna},
   title        = {Artemis {II} Orion Heat Shield Root Cause Analysis},
   howpublished = {Ad Astra Space},
-  year         = {2025},
-  note         = {Exact publication date to be confirmed},
+  month        = {December},
+  year         = {2024},
+  note         = {Published December 13, 2024. Cites Ars Technica interview
+                  with Paul Hill (IRT leader) for ultrasonic inspection
+                  rationale.},
   url          = {https://www.adastraspace.com/p/artemis-ii-orion-heat-shield-root-cause}
 }
 
 
-% Scientific American — Artemis II Heat Shield Debate — reports on the
-% broader debate around Artemis II safety. Contains Ed Pope's risk
-% estimate (1-in-5 to 1-in-50 failure probability) and commentary on
-% legacy material reformulation risk. Attributes to NASA the statement
-% that the trajectory change means "more stress but for far less time."
-% Also includes a senior NASA official's September 2025 statement on
-% risk confidence and Jordan Bimm's historical context.
+% Scientific American — Claire Cameron, February 3, 2026. Reports on
+% the broader debate around Artemis II heat shield safety. Contains
+% Ed Pope's risk estimate (1-in-5 to 1-in-50 failure probability),
+% Pope's affiliation (Matech), Jordan Bimm (U of Chicago) historical
+% context, and the characterization that the trajectory change means
+% the shield encounters "more stress but for far less time."
 %
-% SUPPORTS: "More stress but for far less time" characterization (NASA
-%   via SciAm), Ed Pope risk estimate, expert debate context.
-% STATUS: PENDING — URL identified, not yet verified by author.
-% VERIFY: Whether "more stress but for far less time" is a direct NASA
-%   quote or SciAm's paraphrase. Ed Pope's exact words and affiliation.
-%   Whether SciAm names the senior NASA official from September 2025.
+% KEY VERIFIED FINDINGS (v5, Feb 12, 2026):
+%   - "NASA decided to alter Orion's reentry path so that the Artemis II
+%     heat shield would encounter more stress but for far less time
+%     compared with Artemis I."
+%     → IMPORTANT: This is SciAm's characterization of the decision,
+%     NOT a direct NASA quote. No NASA official is quoted saying these
+%     exact words. Our introduction handles this correctly by presenting
+%     it as factual description rather than attribution.
+%   - Pope: "one out of five to one out of 50" failure risk
+%   - Pope: founded Matech, California-based missile defense tech company
+%   - Bimm: University of Chicago, historical context
+%   - Isaacman: "full confidence" in the mission
+%   - Senior NASA official (September 2025): "from a risk perspective,
+%     we feel very confident" — this matches Lakiesha Hawkins in CNN
+%     (cnn_olivas names Hawkins specifically for this September quote).
+%
+% SUPPORTS: "More stress but for far less time" characterization,
+%   Ed Pope risk estimate, expert debate context.
+% STATUS: VERIFIED — Feb 12, 2026 (full article fetched).
+%   Attribution chain for "more stress" confirmed as SciAm's own
+%   characterization, not a NASA statement.
 %
 @misc{sciam_artemis2,
-  author       = {{Scientific American}},
+  author       = {Cameron, Claire},
   title        = {{NASA}'s Artemis {II} Moon Mission Engulfed by Debate over Its Controversial Heat Shield},
   howpublished = {Scientific American},
   month        = {February},
   year         = {2026},
-  note         = {Exact author and publication date to be confirmed},
+  note         = {Published February 3, 2026. Contains Ed Pope risk
+                  estimate and expert debate on heat shield safety.},
   url          = {https://www.scientificamerican.com/article/nasas-artemis-ii-moon-mission-engulfed-by-debate-over-its-controversial-heat/}
 }
 
@@ -513,44 +762,73 @@
 }
 
 
-% NASASpaceflight — Astronaut interviews, August 2, 2025. Source for
-% Reid Wiseman's description of the modified trajectory and his
-% characterization of the heat shield issue.
+% NASASpaceflight — Astronaut interviews, Sawyer Rosenstein, August 2,
+% 2025. Source for Reid Wiseman's description of the modified trajectory
+% and his characterization of the heat shield issue. Media event at KSC
+% "days before the Crew-11 launch" (late July 2025).
 %
-% Key quotes:
-%   - Wiseman: "The concern was in-plane cracking that was discovered due
-%     to permeability on the previous seat shield... It's very well
-%     documented online."
-%   - "For Artemis II, Orion will not use a 'skip' reentry method...
-%     Instead, Wiseman explained that Orion will aim for a lofted
-%     profile, although the exact trajectory is still being finalized."
-%   - Wiseman: "I think all of that points in the direction of goodness,
-%     and I think if you, as a human being, were about to board this
-%     rocket and had sat in the meetings that we've sat in, listened to
-%     the experts, and gone through the data, you would have the same
-%     cover that we do."
+% KEY VERIFIED QUOTES (Feb 12, 2026, full article fetched):
 %
-% SUPPORTS: "Lofted profile" terminology (from mission commander),
+% WISEMAN on heat shield (direct quote):
+%   "The concern was in-plane cracking that was discovered due to
+%   permeability on the previous seat shield. It's very well documented
+%   online."
+%   → CONFIRMED: "seat shield" IS in the article text. Almost certainly
+%   a transcription error for "heat shield" — no such component as a
+%   "seat shield" exists on Orion. The context (AVCOAT, charring, reentry)
+%   makes "heat shield" the only plausible reading.
+%
+% WISEMAN on trajectory (PARAPHRASE by NASASpaceflight, not direct quote):
+%   "For Artemis II, Orion will not use a 'skip' reentry method, which
+%   sees the capsule skim the atmosphere before committing to a full
+%   reentry. Instead, Wiseman explained that Orion will aim for a lofted
+%   profile, although the exact trajectory is still being finalized."
+%   → IMPORTANT: "lofted profile" appears in NASASpaceflight's narrative
+%   voice, NOT inside quotation marks. This is the journalist's
+%   characterization of what Wiseman said, not Wiseman's exact words.
+%   Our introduction correctly attributes this as "Wiseman explained
+%   that Orion will aim for a lofted profile" (per the article's own
+%   construction). But we should note it is a paraphrase.
+%
+% WISEMAN on confidence (direct quote):
+%   "I think all of that points in the direction of goodness, and I
+%   think if you, as a human being, were about to board this rocket and
+%   had sat in the meetings that we've sat in, listened to the experts,
+%   and gone through the data, you would have the same cover that we do."
+%
+% WISEMAN on critics (direct quote, useful for Discussion):
+%   "I don't want to discount the things that they've said. Anytime you
+%   talk about fire, anytime you talk about entry and heat shields,
+%   [anytime] you talk about parachutes — these are high-risk things
+%   that don't have fault tolerance built in. They have to work, and so
+%   I appreciate all the nudging, poking, and prodding they've caused.
+%   They have made us sharpen our pencils and put more due diligence
+%   and more vigilance into that process."
+%
+% KOCH on vigilance (direct quote, useful for Discussion):
+%   "the huge success of Artemis I is actually something we need to
+%   think about as a risk or even a threat to Artemis II because we
+%   have to keep our vigilance up. So, I would say one of the things
+%   we learned is that, despite our successes, we have to keep asking
+%   hard questions and we have to keep chasing down things that are
+%   acting like we don't expect."
+%
+% SUPPORTS: "Lofted profile" terminology (paraphrased from Wiseman),
 %   permeability identified as concern, trajectory still being finalized
-%   as of August 2025, crew confidence framing.
-% STATUS: PENDING — identified Feb 12, 2026 via web search. Article
-%   content confirmed in search snippet. Full article not yet accessed.
-% VERIFY: Exact date of media event (article says "recently spoke with
-%   the media at the Kennedy Space Center days before the Crew-11
-%   launch"). Confirm Wiseman's exact words vs. NASASpaceflight's
-%   paraphrase (the "lofted profile" attribution appears to be
-%   NASASpaceflight's paraphrase, not a direct Wiseman quote).
-% NOTE: "seat shield" appears to be NASASpaceflight's term, possibly a
-%   transcription of "heat shield" — verify.
+%   as of August 2025, crew confidence framing, critics acknowledged.
+% STATUS: VERIFIED — Feb 12, 2026 (full article fetched and analyzed).
+%   All quotes confirmed as cited. "seat shield" transcription error
+%   confirmed present in article.
 %
 @misc{nsf_astronaut_interviews,
-  author       = {{NASASpaceflight}},
+  author       = {Rosenstein, Sawyer},
   title        = {Artemis {II} Astronauts Discuss Mission Status Ahead of In-Capsule Training},
   howpublished = {NASASpaceflight.com},
   month        = {August},
   year         = {2025},
-  note         = {Published August 2, 2025. Contains Wiseman quotes on
-                  lofted profile and permeability concern.},
+  note         = {Published August 2, 2025. Media event at Kennedy Space
+                  Center. Contains Wiseman quotes on lofted profile and
+                  permeability concern.},
   url          = {https://www.nasaspaceflight.com/2025/08/artemis-ii-astronaut-interviews/}
 }
 

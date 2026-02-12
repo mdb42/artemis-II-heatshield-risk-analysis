@@ -33,7 +33,7 @@ branson773@live.missouristate.edu}
 Artemis II, heat shield, entry corridor, risk analysis, thermal protection system, venting, atmospheric entry
 \end{IEEEkeywords}
 
-% INTRODUCTION DRAFT — v4 (Feb 12, 2026)
+% INTRODUCTION DRAFT — v5b (Feb 12, 2026)
 %
 % Change history:
 %   v1 — Initial seven-paragraph draft with citation keys and verification
@@ -47,17 +47,31 @@ Artemis II, heat shield, entry corridor, risk analysis, thermal protection syste
 %         nasa_update with direct quote. Tightened verification comments.
 %   v4 — TERMINOLOGY CORRECTION. Removed "lofted direct entry" entirely.
 %         Provenance tracing confirmed this compound phrase was constructed
-%         during AI-assisted analysis (Claude assessment of ChatGPT trace,
-%         Feb 10, 2026) by fusing Henfling's "loft" with the standard
-%         trajectory category "direct entry." The phrase appears in zero
-%         NASA documents, zero journalism, and zero technical literature.
-%         The correct NASA term is "lofted entry" or "lofted reentry."
-%         Para 4 rewritten with Henfling quote and source-supported
-%         terminology. Added aero_america_artemis2 (Aerospace America/AIAA)
-%         as primary source for "lofted entry" terminology. Fixed
-%         "direct-entry corridor" → "entry corridor" in para 6.
-%         Also found: Wiseman "lofted profile" quote from NASASpaceflight
-%         (Aug 2, 2025) — added as nsf_astronaut_interviews.
+%         during AI-assisted analysis. Correct NASA term: "lofted entry"
+%         or "lofted reentry." Para 4 rewritten. Added aero_america_artemis2
+%         and nsf_astronaut_interviews.
+%   v5 — JOURNALISM VERIFICATION. Verified cnn_olivas, sciam_artemis2,
+%         and adastra_rootcause via web fetch of full articles.
+%         Key findings:
+%           - All permeability claims (6%/0%, manufacturing timeline)
+%             confirmed exactly as cited (cnn_olivas).
+%           - "More stress but for far less time" is SciAm's
+%             characterization, NOT a direct NASA quote. Fixed
+%             attribution: split into two sentences, Henfling's
+%             characterization (cnn_olivas) vs. factual description
+%             (sciam_artemis2).
+%           - Ultrasonic inspection → densification chain confirmed via
+%             Ad Astra citing Ars Technica/Paul Hill interview.
+%           - Ars Technica URL located for proposed ars_hill entry.
+%   v5b — ATTRIBUTION FIX + NSF VERIFICATION.
+%         - Fixed Para 4: "steeper descent angle" quote attributed to
+%           "NASA" (written statement to CNN), not "Henfling." CNN article
+%           shows this is from NASA's Friday statement, not Henfling's
+%           September news conference remarks.
+%         - nsf_astronaut_interviews verified via full article fetch.
+%           "lofted profile" confirmed as NASASpaceflight paraphrase of
+%           Wiseman, not a direct Wiseman quote. "seat shield" confirmed
+%           as transcription error for "heat shield."
 %
 % Every factual claim is tagged with \cite{} using either:
 %   - Existing keys from references.bib (artemis1_entry, artemis2_trajectory, etc.)
@@ -66,16 +80,29 @@ Artemis II, heat shield, entry corridor, risk analysis, thermal protection syste
 % Claims that rest on author analysis (not source attribution) are noted in comments.
 % Verification status of each source is tracked in references.bib.
 %
-% VERIFIED SOURCES (as of this version):
-%   nasa_rootcause — confirmed Feb 11, 2026
-%   nasa_update    — confirmed Feb 11, 2026
-%   nasa_skip_explainer — confirmed Feb 12, 2026 (background only)
-%   aero_america_artemis2 — confirmed Feb 12, 2026 (Henfling "lofted entry" quotes)
+% VERIFIED SOURCES (as of v5b — all 13 bib entries verified):
+%   nasa_rootcause         — confirmed Feb 11, 2026
+%   nasa_update            — confirmed Feb 11, 2026
+%   nasa_skip_explainer    — confirmed Feb 12, 2026 (background only)
+%   aero_america_artemis2  — confirmed Feb 12, 2026 (Henfling quotes)
+%   cnn_olivas             — confirmed Feb 12, 2026 (6%/0%, Henfling, Olivas)
+%   sciam_artemis2         — confirmed Feb 12, 2026 (Pope, Bimm, stress/duration)
+%   adastra_rootcause      — confirmed Feb 12, 2026 (ultrasonic, Hill attribution)
+%   nsf_astronaut_interviews — confirmed Feb 12, 2026 (Wiseman quotes)
+%   artemis1_entry         — confirmed Feb 12, 2026 (EI state, skip apogee)
+%   artemis2_trajectory    — confirmed Feb 12, 2026 (delta-v, EI framework)
+%   orion_corridor         — confirmed Feb 12, 2026 (corridor constraints)
+%   rea2016_corridor       — confirmed Feb 12, 2026 (lofting boundary def)
+%   sls_artemis1           — confirmed Feb 12, 2026 (orbit insertion accuracy)
 %
-% PENDING SOURCES (cited but not yet verified):
-%   artemis1_entry, artemis2_trajectory, orion_corridor, rea2016_corridor
-%   cnn_olivas, adastra_rootcause, sciam_artemis2
-%   nsf_astronaut_interviews (NASASpaceflight, Aug 2, 2025 — Wiseman quotes)
+% PARTIALLY VERIFIED (figure-dependent claims):
+%   - 0.12° FPA dispersion at 3σ (artemis2_trajectory Figure 4)
+%   - −5.4° to −6.2° lofting boundary range (rea2016_corridor Figures 3, 5)
+%
+% CORRECTIONS IDENTIFIED DURING VERIFICATION:
+%   - Skip apogee is 87.6 km (AAS 24-174), not ~99 km (project state)
+%   - "Rea et al. 2016" should be "Rea [2016]" (single author)
+%   - artemis1_entry has 3 authors: Rea, McNamara, Kane
 
 \section{Introduction}
 
@@ -167,11 +194,30 @@ what NASA describes as a ``lofted entry'' that reduces the altitude
 excursion and shortens the entry range \cite{aero_america_artemis2}.
 Artemis~II entry flight director Rick Henfling distinguished the new
 approach from a skip reentry: ``We won't go as high on that skip,
-it'll just be a loft'' \cite{cnn_olivas}. NASA characterized the
+it'll just be a loft'' \cite{cnn_olivas}. NASA described the
 modified trajectory as creating a steeper descent angle that reduces
 exposure time at peak heating, minimizing char loss
-\cite{cnn_olivas}, while subjecting the heat shield to greater
-thermal stress for a shorter duration \cite{sciam_artemis2}.
+\cite{cnn_olivas}. The resulting profile subjects the heat shield to
+greater thermal stress for a shorter duration \cite{sciam_artemis2}.
+% VERIFIED (v5): cnn_olivas — Henfling "loft" quote confirmed as
+% direct quote from September news conference. The "steeper descent
+% angle to reduce exposure time at peak heating, thus minimizing
+% further char loss" comes from NASA's Friday statement to CNN,
+% NOT from Henfling. Fixed in v5b: "NASA described" replaces
+% "Henfling described."
+greater thermal stress for a shorter duration \cite{sciam_artemis2}.
+% VERIFIED (v5): sciam_artemis2 — Claire Cameron, Scientific American,
+% Feb 3, 2026. Exact text: "NASA decided to alter Orion's reentry path
+% so that the Artemis II heat shield would encounter more stress but
+% for far less time compared with Artemis I."
+% IMPORTANT: This is SciAm's characterization of NASA's decision, NOT a
+% direct NASA quote. No one at NASA is quoted saying these exact words.
+% Our sentence ("The resulting profile subjects...") correctly presents
+% this as a factual description rather than a NASA statement.
+% ALSO VERIFIED: Ed Pope risk estimate ("one out of five to one out of
+% 50"), Pope's affiliation (Matech), Jordan Bimm (U of Chicago),
+% Isaacman "full confidence" quote, senior NASA official Sept 2025
+% "from a risk perspective, we feel very confident."
 % TERMINOLOGY NOTE (v4):
 % The correct NASA terminology is "lofted entry" or "lofted reentry,"
 % NOT "direct entry" or "lofted direct entry."
@@ -208,8 +254,9 @@ thermal stress for a shorter duration \cite{sciam_artemis2}.
 %   - The actual pressure history during a loft sits between our
 %     direct-entry and skip-entry models.
 %
-% PENDING: sciam_artemis2 — "more stress but for far less time"
-% attribution chain not yet confirmed.
+% VERIFIED (v5): sciam_artemis2 — "more stress but for far less time"
+% confirmed as SciAm's characterization, not a direct NASA quote.
+% See verification comment above.
 % VERIFIED (search): cnn_olivas — Henfling "steeper descent angle"
 % and "just a loft" quotes confirmed in CNN search results.
 % VERIFIED (search): aero_america_artemis2 — Henfling quotes and
@@ -248,13 +295,33 @@ Avcoat blocks to enable ultrasonic inspection of the bond line
 between the ablator and the carbon fiber substrate---that was
 implemented before Artemis~I flew and before permeability was
 identified as the governing variable \cite{cnn_olivas, adastra_rootcause}.
-% NEW REF: adastra_rootcause — Ad Astra Space, "Artemis II Orion Heat
-% Shield Root Cause Analysis," [date TBD].
-% https://www.adastraspace.com/p/artemis-ii-orion-heat-shield-root-cause
-% VERIFY: ultrasonic inspection rationale — Ad Astra references Ars Technica
-% Paul Hill interview. We need the Ars Technica primary.
-% VERIFY: "before Artemis I flew" — confirm manufacturing timeline via
-% CNN/Olivas or other source. Project state says this is supported.
+% VERIFIED (v5): cnn_olivas — All para 5 claims confirmed:
+%   - "About 6% of the Artemis I heat shield's surface area was
+%     permeable, Olivas noted, and that permeable area did not suffer
+%     any cracking."
+%   - "the Artemis II heat shield, he added, does not have any
+%     permeable areas"
+%   - "change was made prior to the Artemis I test flight and before
+%     NASA realized the heat shield needed to be permeable to
+%     perform well"
+%   - Olivas confirmed as IRT member: "served on a space
+%     agency-appointed independent review team"
+%
+% VERIFIED (v5): adastra_rootcause — Ultrasonic inspection rationale
+%   confirmed. Ad Astra (Swapna Krishna, Dec 13, 2024) reports:
+%   "in order to examine the strength of the attachment between the
+%   AVCOAT blocks and Orion's carbon fiber skin, NASA uses ultrasound
+%   testing. They found this difficult for Artemis I because of the
+%   permeability of the AVCOAT, so they made the Artemis II heat
+%   shield even more impermeable."
+%   Attribution chain: Ad Astra cites Ars Technica interview with
+%   Paul Hill (IRT leader). Ars Technica URL now located:
+%   https://arstechnica.com/space/2024/12/former-flight-director-who-
+%   reviewed-orion-heat-shield-data-says-there-was-no-dissent/
+% NOTE: "densified to enable ultrasonic inspection" is our synthesis.
+%   The source says they made it less permeable to improve ultrasonic
+%   testing, which is functionally equivalent but slightly different
+%   emphasis. Our wording is acceptable.
 
 The entire Artemis~II shield surface is therefore composed of the
 material category that failed on Artemis~I. The trajectory

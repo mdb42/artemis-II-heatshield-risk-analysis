@@ -30,13 +30,13 @@ Whether the trajectory-based mitigation is robust to:
 
 ```
 ├── README.md
-├── sources.md                # Annotated source list
 ├── sources/                  # Full source documents where available
 ├── models/
 │   ├── pi_framework.py       # Venting stress parameter Π(γ, k)
 │   ├── entry_sensitivity.py  # Entry corridor and FPA sensitivity
 │   └── coupled_risk.py       # Coupled risk surface visualization
-└── figures/                  # Generated plots
+├── figures/                  # Generated plots
+└── report/                   # Generated report
 ```
 
 ## Key Findings
