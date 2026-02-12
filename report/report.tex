@@ -33,21 +33,35 @@ branson773@live.missouristate.edu}
 Artemis II, heat shield, entry corridor, risk analysis, thermal protection system, venting, atmospheric entry
 \end{IEEEkeywords}
 
-% INTRODUCTION DRAFT — v2 (updated after nasa_rootcause verification)
+% INTRODUCTION DRAFT — v3 (Feb 11, 2026)
+%
+% Change history:
+%   v1 — Initial seven-paragraph draft with citation keys and verification
+%         comments. All claims tagged; new .bib entries identified.
+%   v2 — Updated after nasa_rootcause verification. Replaced "transported
+%         liberation" with "char loss," removed "skip-dwell phase,"
+%         aligned language with NASA's published terminology.
+%   v3 — Updated after nasa_update verification. Corrected Para 4:
+%         "lofted direct entry" attributed to "subsequent reporting"
+%         rather than NASA sources (neither nasa_rootcause nor nasa_update
+%         uses the term). No-hardware-change claim now cites nasa_update
+%         with direct quote. Tightened verification comments throughout.
+%         Noted Artemis III skip-entry requirement for Background section.
+%
 % Every factual claim is tagged with \cite{} using either:
 %   - Existing keys from references.bib (artemis1_entry, artemis2_trajectory, etc.)
 %   - New keys added to references.bib (nasa_rootcause, nasa_update, etc.)
 %
 % Claims that rest on author analysis (not source attribution) are noted in comments.
 % Verification status of each source is tracked in references.bib.
-
-% INTRODUCTION DRAFT — v2 (updated after nasa_rootcause verification)
-% Every factual claim is tagged with \cite{} using either:
-%   - Existing keys from references.bib (artemis1_entry, artemis2_trajectory, etc.)
-%   - New keys added to references.bib (nasa_rootcause, nasa_update, etc.)
 %
-% Claims that rest on author analysis (not source attribution) are noted in comments.
-% Verification status of each source is tracked in references.bib.
+% VERIFIED SOURCES (as of this version):
+%   nasa_rootcause — confirmed Feb 11, 2026
+%   nasa_update    — confirmed Feb 11, 2026
+%
+% PENDING SOURCES (cited but not yet verified):
+%   artemis1_entry, artemis2_trajectory, orion_corridor, rea2016_corridor
+%   cnn_olivas, adastra_rootcause, sciam_artemis2
 
 \section{Introduction}
 
@@ -68,14 +82,21 @@ testing \cite{nasa_rootcause}, and represented the first observation
 of this failure mode at lunar return velocity with the block-style
 Avcoat material used on Orion.
 % VERIFIED: NASA confirms ground tests at higher heating rates did not
-% produce this behavior. "first observation" claim: Apollo used
-% honeycomb Avcoat, not block. EFT-1 (2014) was LEO velocity, not
-% lunar. Confirm no other block-Avcoat lunar-velocity flights exist.
+% produce this behavior. "first observation" claim is well-supported:
+% Apollo used honeycomb-filled Avcoat (different material form), and
+% EFT-1 (2014) tested block Avcoat but only at LEO reentry velocity
+% (~8.2 km/s), not lunar return (~11 km/s). No other block-Avcoat
+% flight at lunar velocity has occurred.
 
 % --- Para 2: Root cause determination ---
 
 NASA conducted a two-year investigation, publishing the root cause
 determination in December 2024 \cite{nasa_rootcause, nasa_update}.
+% NOTE on citations: nasa_rootcause provides the technical mechanism.
+% nasa_update is the press release announcing the findings and schedule
+% updates. Both are Dec 5, 2024; both are cited here for the timeline
+% and the determination itself. Technical detail below is from
+% nasa_rootcause only.
 The failure was attributed to a two-part mechanism. First, the
 heating rates experienced during Artemis~I's skip entry were lower
 than those used in pre-flight arc jet testing. At these lower rates,
@@ -147,6 +168,15 @@ prepare Orion with the heat shield already attached to the capsule''
 % VERIFIED: Direct quote from nasa_update press release. Also
 % supported by nasa_rootcause: "using the current Artemis II heat
 % shield with operational changes to entry."
+%
+% BACKGROUND NOTE: nasa_update also states "The skip entry is needed
+% for return from speeds expected for lunar landing missions." This
+% means the trajectory mitigation is Artemis II-only — Artemis III and
+% beyond must still use skip entry, the profile that triggered the
+% failure. This belongs in the Background section and possibly the
+% Discussion. It also means the permeability improvements mentioned for
+% future shields (nasa_rootcause, nasa_update) are load-bearing for
+% those missions, not just quality improvements.
 
 % --- Para 5: The complication — permeability is worse on Artemis II ---
 
